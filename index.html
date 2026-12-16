@@ -4,210 +4,395 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Perslogy, clip anything</title>
-  <meta name="description" content="Semua akun Perslogy dalam satu tempat. Klip game, misteri GTA 6, dan cerita seru lainnya dalam video pendek.">
+  <meta name="description" content="Perslogy membahas misteri, rahasia, tips, dan hal unik di GTA 6, plus klip game pilihan. Semua akun resmi Perslogy ada di sini.">
   <link rel="canonical" href="https://perslogy.loc.cc/">
   <link rel="icon" href="logo.png" type="image/png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Perslogy, clip anything">
-  <meta property="og:description" content="Semua akun Perslogy dalam satu tempat.">
+  <meta property="og:description" content="Misteri, rahasia, tips, dan hal unik di GTA 6 dalam video yang ringkas dan seru.">
   <meta property="og:url" content="https://perslogy.loc.cc/">
   <meta property="og:image" content="https://perslogy.loc.cc/logo.png">
-  <meta name="theme-color" content="#15171c">
+  <meta name="theme-color" content="#141519">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #15171c;
-      --panel: rgba(255, 255, 255, .055);
-      --panel-hover: rgba(255, 255, 255, .09);
-      --line: rgba(255, 255, 255, .09);
-      --text: #f3f0e8;
-      --muted: #aaa79f;
-      --soft-yellow: #ecd28a;
-      --soft-blue: #a9c7e8;
-      --soft-pink: #e3b7c8;
-      --soft-green: #b7d3bd;
-      --soft-peach: #ecc9a8;
+      --bg: #141519;
+      --bg-soft: #191a1f;
+      --card: rgba(255,255,255,.045);
+      --card-hover: rgba(255,255,255,.075);
+      --line: rgba(255,255,255,.09);
+      --text: #f2efe8;
+      --muted: #a8a49b;
+      --faint: #76736c;
+      --accent: #e3cf9a;
+      --accent-ink: #26231b;
     }
     * { box-sizing: border-box; }
-    html { min-height: 100%; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 50% -10%, rgba(236, 210, 138, .16), transparent 34rem),
-        radial-gradient(circle at 90% 85%, rgba(169, 199, 232, .10), transparent 28rem),
-        linear-gradient(180deg, #191b21 0%, var(--bg) 52%, #111318 100%);
+        radial-gradient(circle at 50% -12%, rgba(227,207,154,.14), transparent 36rem),
+        linear-gradient(180deg, #17181d 0%, var(--bg) 46%, #101114 100%);
+      -webkit-font-smoothing: antialiased;
     }
-    main {
-      width: min(100%, 560px);
-      margin: 0 auto;
-      padding: 54px 20px 38px;
+    a { color: inherit; }
+    .wrap { width: min(100% - 40px, 760px); margin: 0 auto; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0 8px;
     }
-    .profile { text-align: center; margin-bottom: 30px; }
-    .logo {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      display: block;
-      margin: 0 auto 18px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, .34), 0 0 0 1px rgba(255,255,255,.08);
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 750; letter-spacing: -.02em; }
+    .brand img { width: 34px; height: 34px; border-radius: 50%; }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--muted); font-size: .82rem; background: rgba(255,255,255,.03);
     }
-    h1 {
-      margin: 0;
-      font-size: clamp(2.35rem, 10vw, 3.4rem);
-      line-height: 1;
-      letter-spacing: -.055em;
-      font-weight: 800;
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(227,207,154,.12); }
+    .hero { text-align: center; padding: 46px 0 34px; }
+    .hero .logo {
+      width: 104px; height: 104px; border-radius: 50%; display: block; margin: 0 auto 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.38), 0 0 0 1px rgba(255,255,255,.08);
     }
-    .tagline {
-      margin: 10px 0 0;
-      color: var(--soft-yellow);
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
+    .eyebrow {
+      display: inline-block; padding: 7px 12px; border-radius: 999px;
+      border: 1px solid rgba(227,207,154,.28); color: var(--accent);
+      font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      background: rgba(227,207,154,.06);
     }
-    .bio {
-      max-width: 430px;
-      margin: 16px auto 0;
-      color: var(--muted);
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-    .links { display: grid; gap: 12px; }
-    .link {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      padding: 16px 17px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: var(--panel);
-      color: inherit;
-      text-decoration: none;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, .16);
+    h1 { margin: 18px 0 0; font-size: clamp(3rem, 11vw, 4.6rem); line-height: .95; letter-spacing: -.06em; }
+    .tagline { margin: 12px 0 0; color: var(--accent); font-weight: 750; letter-spacing: .22em; text-transform: uppercase; font-size: .92rem; }
+    .bio { max-width: 590px; margin: 20px auto 0; color: var(--muted); font-size: 1.05rem; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px; padding: 12px 18px; border-radius: 999px;
+      font-weight: 750; font-size: .95rem; text-decoration: none; border: 1px solid var(--line);
+      background: rgba(255,255,255,.05); color: var(--text); cursor: pointer;
       transition: transform .18s ease, background .18s ease, border-color .18s ease;
-      backdrop-filter: blur(14px);
+      font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.09); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn.primary:hover { background: #ecd9ab; }
+    .btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .btn.primary svg path { fill: var(--accent); }
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0 14px;
+    }
+    .stat {
+      padding: 18px 14px; text-align: center; border: 1px solid var(--line);
+      border-radius: 18px; background: var(--card);
+    }
+    .stat b { display: block; font-size: 1.45rem; letter-spacing: -.03em; }
+    .stat span { display: block; margin-top: 5px; color: var(--muted); font-size: .84rem; line-height: 1.45; }
+    .stats-note { margin: 0 0 34px; text-align: center; color: var(--faint); font-size: .8rem; }
+    section { margin: 0 0 42px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 16px; }
+    .section-head h2 { margin: 0; font-size: 1.55rem; letter-spacing: -.035em; }
+    .section-head p { margin: 6px 0 0; color: var(--muted); line-height: 1.6; max-width: 540px; }
+    .links { display: grid; gap: 10px; }
+    .link {
+      display: flex; align-items: center; gap: 16px; padding: 17px 18px;
+      border: 1px solid var(--line); border-radius: 20px; background: var(--card);
+      text-decoration: none; transition: transform .18s ease, background .18s ease, border-color .18s ease;
     }
     .link:hover, .link:focus-visible {
-      transform: translateY(-2px);
-      background: var(--panel-hover);
-      border-color: rgba(236, 210, 138, .34);
-      outline: none;
+      transform: translateY(-2px); background: var(--card-hover);
+      border-color: rgba(227,207,154,.38); outline: none;
     }
     .icon {
-      flex: 0 0 46px;
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      border-radius: 15px;
-      color: #20222a;
-      font-size: 1.18rem;
-      font-weight: 850;
+      flex: 0 0 50px; width: 50px; height: 50px; display: grid; place-items: center;
+      border-radius: 16px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.07);
     }
-    .tiktok { background: var(--soft-blue); }
-    .youtube { background: var(--soft-pink); }
-    .facebook { background: var(--soft-green); }
-    .instagram { background: var(--soft-peach); }
-    .threads { background: var(--soft-yellow); }
-    .copy { min-width: 0; flex: 1; }
-    .name { display: block; font-size: 1.02rem; font-weight: 760; }
-    .detail {
-      display: block;
-      margin-top: 3px;
-      color: var(--muted);
-      font-size: .9rem;
-      line-height: 1.4;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .icon svg { width: 24px; height: 24px; display: block; }
+    .copy { flex: 1; min-width: 0; }
+    .name-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+    .name { font-size: 1.04rem; font-weight: 780; }
+    .handle { color: var(--accent); font-size: .9rem; font-weight: 650; }
+    .detail { display: block; margin-top: 5px; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+    .cta { flex: 0 0 auto; color: var(--muted); font-size: .88rem; font-weight: 700; white-space: nowrap; }
+    .cta::after { content: " ›"; font-size: 1.05rem; }
+    .videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .video {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 20px;
+      background: var(--card); text-decoration: none;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
     }
-    .arrow { color: var(--muted); font-size: 1.25rem; }
-    .featured {
-      margin-top: 22px;
-      padding: 20px;
-      border-radius: 22px;
-      border: 1px solid rgba(236, 210, 138, .22);
-      background: linear-gradient(135deg, rgba(236, 210, 138, .13), rgba(169, 199, 232, .08));
+    .video:hover { transform: translateY(-3px); border-color: rgba(227,207,154,.38); background: var(--card-hover); }
+    .thumb { position: relative; aspect-ratio: 16 / 9; background: #222329; overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+    .video:hover .thumb img { transform: scale(1.04); }
+    .play {
+      position: absolute; left: 12px; bottom: 12px; width: 34px; height: 34px;
+      display: grid; place-items: center; border-radius: 50%;
+      background: rgba(20,21,25,.78); backdrop-filter: blur(8px);
     }
-    .featured small {
-      color: var(--soft-yellow);
-      font-weight: 800;
-      letter-spacing: .12em;
-      text-transform: uppercase;
+    .play svg { width: 15px; height: 15px; color: var(--text); }
+    .video-body { padding: 15px; }
+    .kicker { color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .video h3 { margin: 8px 0 7px; font-size: 1rem; line-height: 1.45; letter-spacing: -.015em; }
+    .video p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .pillar { padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+    .pillar b { display: block; margin-bottom: 7px; }
+    .pillar p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+    .about {
+      padding: 24px; border: 1px solid var(--line); border-radius: 22px;
+      background: linear-gradient(135deg, rgba(227,207,154,.08), rgba(255,255,255,.035));
     }
-    .featured h2 { margin: 9px 0 7px; font-size: 1.28rem; line-height: 1.35; }
-    .featured p { margin: 0; color: var(--muted); line-height: 1.6; }
-    .featured a {
-      display: inline-flex;
-      margin-top: 16px;
-      padding: 11px 16px;
-      border-radius: 999px;
-      background: var(--soft-yellow);
-      color: #24221c;
-      font-weight: 800;
-      text-decoration: none;
+    .about h2 { margin: 0 0 10px; font-size: 1.45rem; letter-spacing: -.03em; }
+    .about p { margin: 0; color: var(--muted); line-height: 1.75; }
+    .about p + p { margin-top: 12px; }
+    .collab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .collab p { max-width: 470px; }
+    footer { padding: 8px 0 36px; text-align: center; color: var(--faint); font-size: .86rem; line-height: 1.7; }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+      padding: 11px 16px; border-radius: 999px; background: #f2efe8; color: #1d1e23;
+      font-size: .9rem; font-weight: 750; opacity: 0; pointer-events: none;
+      transition: opacity .22s ease, transform .22s ease; box-shadow: 0 16px 40px rgba(0,0,0,.35);
+      z-index: 10;
     }
-    footer {
-      margin-top: 30px;
-      text-align: center;
-      color: #77736c;
-      font-size: .88rem;
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition: none !important; }
     }
-    @media (max-width: 420px) {
-      main { padding-top: 38px; }
-      .detail { white-space: normal; }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 32px, 760px); }
+      .hero { padding-top: 34px; }
+      .stats, .videos, .pillars { grid-template-columns: 1fr; }
+      .stat { text-align: left; display: flex; align-items: baseline; gap: 12px; }
+      .stat span { margin-top: 0; }
+      .cta { display: none; }
+      .link { align-items: flex-start; }
+      .section-head { display: block; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <section class="profile" aria-label="Profil Perslogy">
-      <img class="logo" src="logo.png" alt="Logo Perslogy" width="112" height="112">
-      <h1>perslogy</h1>
-      <p class="tagline">clip anything</p>
-      <p class="bio">Klip game, misteri GTA 6, dan cerita seru lainnya dalam video pendek. Semua akun Perslogy ada di sini.</p>
-    </section>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#atas" aria-label="Perslogy">
+        <img src="logo.png" alt="">
+        <span>perslogy</span>
+      </a>
+      <span class="status"><span class="dot" aria-hidden="true"></span>Konten baru tiap minggu</span>
+    </header>
 
-    <nav class="links" aria-label="Akun media sosial Perslogy">
-      <a class="link" href="https://www.tiktok.com/@perslogy" rel="me noopener">
-        <span class="icon tiktok" aria-hidden="true">♪</span>
-        <span class="copy"><span class="name">TikTok</span><span class="detail">@perslogy, video pendek dan klip seru</span></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-      <a class="link" href="https://www.youtube.com/@perslogy" rel="me noopener">
-        <span class="icon youtube" aria-hidden="true">▶</span>
-        <span class="copy"><span class="name">YouTube</span><span class="detail">@perslogy, explainer GTA 6 dan video panjang</span></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-      <a class="link" href="https://www.facebook.com/perslogyclip" rel="me noopener">
-        <span class="icon facebook" aria-hidden="true">f</span>
-        <span class="copy"><span class="name">Facebook</span><span class="detail">perslogyclip, Reels dan update terbaru</span></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-      <a class="link" href="https://www.instagram.com/perslogy/" rel="me noopener">
-        <span class="icon instagram" aria-hidden="true">◎</span>
-        <span class="copy"><span class="name">Instagram</span><span class="detail">@perslogy, Reels pilihan</span></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-      <a class="link" href="https://www.threads.com/@perslogy" rel="me noopener">
-        <span class="icon threads" aria-hidden="true">@</span>
-        <span class="copy"><span class="name">Threads</span><span class="detail">@perslogy, obrolan dan update singkat</span></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-    </nav>
+    <main id="atas">
+      <section class="hero reveal">
+        <img class="logo" src="logo.png" alt="Logo Perslogy" width="104" height="104">
+        <span class="eyebrow">Kreator video game Indonesia</span>
+        <h1>perslogy</h1>
+        <p class="tagline">clip anything</p>
+        <p class="bio">Perslogy membahas misteri, rahasia, tips, dan hal unik di GTA 6 dengan penjelasan yang ringkas dan gampang diikuti. Di sini juga ada klip game pilihan dan momen seru dari berbagai platform, semua akun resminya terkumpul dalam satu halaman.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="https://www.youtube.com/@perslogy" rel="me noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="5.2" width="19.6" height="13.6" rx="4" fill="currentColor"/><path d="M10.2 9.3v5.4l4.9-2.7z" fill="#191a1f"/></svg>Tonton di YouTube
+          </a>
+          <a class="btn" href="https://www.tiktok.com/@perslogy" rel="me noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07"/></svg>Ikuti di TikTok
+          </a>
+          <button class="btn" type="button" id="copyLink">Salin tautan halaman</button>
+        </div>
+      </section>
 
-    <section class="featured" aria-label="Video pilihan">
-      <small>Video pilihan</small>
-      <h2>Berani berdiri di sayap pesawat yang sedang terbang di GTA 6?</h2>
-      <p>Lihat cara naik ke sayap pesawat dan apa yang terjadi saat pesawatnya sudah melaju.</p>
-      <a href="https://youtu.be/m8uW8tnZvDc" rel="noopener">Tonton di YouTube</a>
-    </section>
+      <div class="stats reveal" aria-label="Ringkasan Perslogy">
+        <div class="stat"><b>522 rb+</b><span>total views tercatat di semua platform</span></div>
+        <div class="stat"><b>150+</b><span>konten terbit di lima platform</span></div>
+        <div class="stat"><b>5</b><span>platform aktif dengan akun resmi</span></div>
+      </div>
+      <p class="stats-note">Angka gabungan berdasarkan data platform per 14 Desember 2026.</p>
 
-    <footer>perslogy.loc.cc</footer>
-  </main>
+      <section class="reveal" aria-labelledby="judul-platform">
+        <div class="section-head">
+          <div>
+            <h2 id="judul-platform">Ikuti Perslogy</h2>
+            <p>Pilih platform favoritmu. Isi tiap akun disesuaikan dengan formatnya, jadi pengalaman menontonnya tetap enak di mana pun kamu mengikuti.</p>
+          </div>
+        </div>
+        <nav class="links" aria-label="Akun media sosial resmi Perslogy">
+          <a class="link" href="https://www.tiktok.com/@perslogy" rel="me noopener">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07"/></svg></span>
+            <span class="copy">
+              <span class="name-row"><span class="name">TikTok</span><span class="handle">@perslogy</span></span>
+              <span class="detail">Video pendek, klip momen seru, dan explainer GTA 6 versi vertikal yang cepat sampai ke inti.</span>
+            </span>
+            <span class="cta">Ikuti</span>
+          </a>
+          <a class="link" href="https://www.youtube.com/@perslogy" rel="me noopener">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="5.2" width="19.6" height="13.6" rx="4" fill="currentColor"/><path d="M10.2 9.3v5.4l4.9-2.7z" fill="#191a1f"/></svg></span>
+            <span class="copy">
+              <span class="name-row"><span class="name">YouTube</span><span class="handle">@perslogy</span></span>
+              <span class="detail">Video explainer GTA 6 yang lebih lengkap, Shorts, dan pembahasan satu topik sampai tuntas.</span>
+            </span>
+            <span class="cta">Subscribe</span>
+          </a>
+          <a class="link" href="https://www.facebook.com/perslogyclip" rel="me noopener">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21.5v-7.2h2.42l.36-2.8H13.6V9.7c0-.81.23-1.36 1.39-1.36h1.48V5.84c-.26-.03-1.14-.11-2.16-.11-2.14 0-3.6 1.3-3.6 3.7v2.07H8.28v2.8h2.43v7.2h2.89Z"/></svg></span>
+            <span class="copy">
+              <span class="name-row"><span class="name">Facebook</span><span class="handle">perslogyclip</span></span>
+              <span class="detail">Reels pilihan, klip terbaru, dan update Perslogy untuk penonton Facebook.</span>
+            </span>
+            <span class="cta">Lihat halaman</span>
+          </a>
+          <a class="link" href="https://www.instagram.com/perslogy/" rel="me noopener">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.35" cy="6.65" r="1.05" fill="currentColor" stroke="none"/></svg></span>
+            <span class="copy">
+              <span class="name-row"><span class="name">Instagram</span><span class="handle">@perslogy</span></span>
+              <span class="detail">Reels pilihan, carousel informasi GTA 6, dan pengumuman video terbaru.</span>
+            </span>
+            <span class="cta">Ikuti</span>
+          </a>
+          <a class="link" href="https://www.threads.com/@perslogy" rel="me noopener">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221Z"/></svg></span>
+            <span class="copy">
+              <span class="name-row"><span class="name">Threads</span><span class="handle">@perslogy</span></span>
+              <span class="detail">Obrolan ringan, potongan informasi, dan update singkat seputar konten Perslogy.</span>
+            </span>
+            <span class="cta">Ikuti</span>
+          </a>
+        </nav>
+      </section>
+
+      <section class="reveal" aria-labelledby="judul-video">
+        <div class="section-head">
+          <div>
+            <h2 id="judul-video">Video pilihan</h2>
+            <p>Tiga video YouTube terbaru untuk mulai mengenal gaya Perslogy, dari trik unik sampai misteri di tengah laut Leonida.</p>
+          </div>
+        </div>
+        <div class="videos">
+          <a class="video" href="https://youtu.be/m8uW8tnZvDc" rel="noopener">
+            <span class="thumb">
+              <img src="https://i.ytimg.com/vi/m8uW8tnZvDc/hqdefault.jpg" alt="Thumbnail video naik sayap pesawat di GTA 6" loading="lazy">
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="5.2" width="19.6" height="13.6" rx="4" fill="currentColor"/><path d="M10.2 9.3v5.4l4.9-2.7z" fill="#191a1f"/></svg></span>
+            </span>
+            <span class="video-body">
+              <span class="kicker">Tips dan trik</span>
+              <h3>Berani berdiri di sayap pesawat yang sedang terbang di GTA 6?</h3>
+              <p>Cara naik ke sayap pesawat dan apa yang terjadi saat pesawatnya sudah melaju.</p>
+            </span>
+          </a>
+          <a class="video" href="https://youtu.be/tFCX8yutoZo" rel="noopener">
+            <span class="thumb">
+              <img src="https://i.ytimg.com/vi/tFCX8yutoZo/hqdefault.jpg" alt="Thumbnail video Misteri Dog Island di GTA 6" loading="lazy">
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="5.2" width="19.6" height="13.6" rx="4" fill="currentColor"/><path d="M10.2 9.3v5.4l4.9-2.7z" fill="#191a1f"/></svg></span>
+            </span>
+            <span class="video-body">
+              <span class="kicker">Misteri GTA 6</span>
+              <h3>Penyelamat di tengah laut GTA 6 bukan kapal, tapi anjing</h3>
+              <p>Pulau kecil, anjing penyelamat, dan rahasia yang tersembunyi jauh dari daratan.</p>
+            </span>
+          </a>
+          <a class="video" href="https://youtu.be/VNF2Ek5yZVE" rel="noopener">
+            <span class="thumb">
+              <img src="https://i.ytimg.com/vi/VNF2Ek5yZVE/hqdefault.jpg" alt="Thumbnail video mobil Fast and Furious di GTA 6" loading="lazy">
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="5.2" width="19.6" height="13.6" rx="4" fill="currentColor"/><path d="M10.2 9.3v5.4l4.9-2.7z" fill="#191a1f"/></svg></span>
+            </span>
+            <span class="video-body">
+              <span class="kicker">Mobil langka</span>
+              <h3>Di GTA 6 ada mobil Fast &amp; Furious, dan ada mobil Skyline Brian</h3>
+              <p>Mobil ikonik dari film balap yang bisa kamu temukan dan curi di Leonida.</p>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section class="reveal" aria-labelledby="judul-konten">
+        <div class="section-head">
+          <div>
+            <h2 id="judul-konten">Yang dibahas di Perslogy</h2>
+            <p>Fokusnya jelas, jadi kamu tahu apa yang akan kamu dapat setiap kali video baru terbit.</p>
+          </div>
+        </div>
+        <div class="pillars">
+          <div class="pillar">
+            <b>Misteri dan rahasia</b>
+            <p>Tempat tersembunyi, kejadian aneh, dan detail kecil di GTA 6 yang gampang terlewat kalau hanya main sekilas.</p>
+          </div>
+          <div class="pillar">
+            <b>Tips dan trik</b>
+            <p>Cara mendapatkan mobil langka, mencapai lokasi sulit, dan mencoba hal unik yang bisa langsung kamu praktikkan.</p>
+          </div>
+          <div class="pillar">
+            <b>Klip pilihan</b>
+            <p>Momen game yang lucu, menegangkan, atau tidak terduga, dipotong rapi dengan hook yang langsung terasa.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="about reveal" aria-labelledby="judul-tentang">
+        <h2 id="judul-tentang">Tentang Perslogy</h2>
+        <p>Perslogy adalah kanal kreator Indonesia untuk penonton yang penasaran dengan dunia GTA 6 dan suka klip game yang padat informasi. Setiap topik dibahas bertahap, dari yang paling dasar sampai detail yang jarang diketahui, supaya penonton baru tetap bisa mengikuti dan penonton lama tetap dapat hal baru.</p>
+        <p>Video dibuat dalam format vertikal untuk TikTok, Reels, dan Shorts, serta format landscape untuk YouTube. Tujuannya satu, membuat hal rumit terasa ringan tanpa mengurangi isi pentingnya.</p>
+      </section>
+
+      <section class="about collab reveal" aria-labelledby="judul-kerja-sama">
+        <div>
+          <h2 id="judul-kerja-sama">Kerja sama dan promosi</h2>
+          <p>Untuk kerja sama konten, promosi produk, atau kebutuhan media kit, hubungi Perslogy lewat pesan langsung Instagram. Ceritakan kebutuhanmu secara singkat, nanti akan dibalas dengan pilihan format yang paling cocok.</p>
+        </div>
+        <a class="btn primary" href="https://ig.me/m/perslogy" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.35" cy="6.65" r="1.05" fill="currentColor" stroke="none"/></svg>Kirim pesan
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <div>perslogy.loc.cc</div>
+      <div>© <span id="year">2026</span> Perslogy. Clip anything.</div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Tautan halaman disalin</div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    var toast = document.getElementById('toast');
+    var toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+    }
+
+    document.getElementById('copyLink').addEventListener('click', function () {
+      var url = 'https://perslogy.loc.cc/';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          showToast('Tautan halaman disalin');
+        }).catch(function () {
+          showToast(url);
+        });
+      } else {
+        showToast(url);
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
+    }
+  </script>
 </body>
 </html>
