@@ -433,6 +433,43 @@
       .status { display: none; }
       .theme-toggle { padding: 8px 11px; }
     }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background: url("background.jpg") center / cover no-repeat;
+      opacity: .14;
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(20,21,25,.55), rgba(20,21,25,.92) 70%);
+    }
+    html[data-theme="light"] body::before { opacity: .16; }
+    html[data-theme="light"] body::after {
+      background: linear-gradient(180deg, rgba(246,243,236,.62), rgba(246,243,236,.94) 70%);
+    }
+    .hero { position: relative; isolation: isolate; }
+    .hero::before {
+      content: ""; position: absolute; inset: 6px -26px 2px; z-index: -1;
+      border-radius: 30px; border: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(16,17,20,.88) 0%, rgba(16,17,20,.68) 46%, rgba(16,17,20,.34) 100%),
+        url("background.jpg") center / cover no-repeat;
+      animation: heroPan 26s ease-in-out infinite alternate;
+    }
+    html[data-theme="light"] .hero::before {
+      background:
+        linear-gradient(90deg, rgba(250,247,240,.92) 0%, rgba(250,247,240,.74) 46%, rgba(250,247,240,.4) 100%),
+        url("background.jpg") center / cover no-repeat;
+    }
+    @keyframes heroPan {
+      from { background-position: 50% 42%, 50% 42%; }
+      to { background-position: 50% 58%, 50% 58%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero::before { animation: none; }
+    }
+    @media (max-width: 680px) {
+      .hero::before { inset: 2px -8px 0; border-radius: 24px; }
+    }
   </style>
 </head>
 <body>
