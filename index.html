@@ -122,12 +122,13 @@
     .cta::after { content: " ›"; font-size: 1.05rem; }
     .videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .video {
+      display: flex; flex-direction: column;
       overflow: hidden; border: 1px solid var(--line); border-radius: 20px;
       background: var(--card); text-decoration: none;
       transition: transform .18s ease, border-color .18s ease, background .18s ease;
     }
     .video:hover { transform: translateY(-3px); border-color: rgba(227,207,154,.38); background: var(--card-hover); }
-    .thumb { position: relative; aspect-ratio: 16 / 9; background: #222329; overflow: hidden; }
+    .thumb { display: block; width: 100%; position: relative; aspect-ratio: 16 / 9; background: #222329; overflow: hidden; }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
     .video:hover .thumb img { transform: scale(1.02); }
     .play {
@@ -136,7 +137,7 @@
       background: rgba(20,21,25,.78); backdrop-filter: blur(8px);
     }
     .play svg { width: 15px; height: 15px; color: var(--text); }
-    .video-body { padding: 15px; }
+    .video-body { display: block; padding: 15px; }
     .kicker { color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
     .video h3 { margin: 8px 0 7px; font-size: 1rem; line-height: 1.45; letter-spacing: -.015em; }
     .video p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
