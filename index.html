@@ -587,6 +587,30 @@
       .videos .video { flex-basis: 84%; }
     }
     .videos .video:nth-child(4) .kicker { color: var(--pink); }
+    .video-search {
+      display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; max-width: 430px;
+      padding: 0 16px; height: 44px; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(20,21,25,.74); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    .video-search svg { width: 17px; height: 17px; flex: 0 0 auto; color: var(--faint); }
+    .video-search input {
+      flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+      color: var(--text); font-size: .93rem; font-family: inherit;
+    }
+    .video-search input::placeholder { color: var(--faint); }
+    .video-search:focus-within { border-color: rgba(227,207,154,.55); }
+    .search-empty {
+      display: none; padding: 26px 20px; text-align: center; color: var(--muted);
+      border: 1px dashed var(--line); border-radius: 18px; background: rgba(20,21,25,.6);
+      line-height: 1.65; font-size: .93rem;
+    }
+    .search-empty.show { display: block; }
+    html[data-theme="light"] .video-search { background: rgba(255,253,248,.88); }
+    html[data-theme="light"] .search-empty { background: rgba(255,253,248,.8); }
+    @media (max-width: 680px) {
+      .carousel-nav { flex-wrap: wrap; }
+      .video-search { order: 3; flex-basis: 100%; max-width: none; }
+    }
   </style>
 </head>
 <body>
@@ -768,6 +792,10 @@
         </div>
         <div class="carousel-nav">
           <span class="carousel-hint">Geser untuk melihat video lainnya</span>
+          <label class="video-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="videoSearch" type="search" placeholder="Cari video, contoh anjing, pesawat, Skyline" aria-label="Cari video pilihan">
+          </label>
           <span class="carousel-btns">
             <button class="carousel-btn" type="button" id="carouselPrev" aria-label="Video sebelumnya">‹</button>
             <button class="carousel-btn" type="button" id="carouselNext" aria-label="Video berikutnya">›</button>
@@ -824,6 +852,7 @@
             </span>
           </a>
         </div>
+        <div class="search-empty" id="searchEmpty">Tidak ada video yang cocok dengan kata itu. Coba kata lain, misalnya anjing, pesawat, mobil, atau kode.</div>
         <div class="carousel-dots" id="carouselDots"></div>
         </div>
       </section>
@@ -1246,6 +1275,35 @@
         }
       });
       syncCarousel();
+    }
+
+
+    var videoSearch = document.getElementById('videoSearch');
+    if (videoSearch && carousel) {
+      var searchEmpty = document.getElementById('searchEmpty');
+      var detailKeys = ['nancy', 'sayap', 'dog', 'ff'];
+      cards.forEach(function (card, i) {
+        var detail = videoDetails[detailKeys[i]];
+        var detailText = detail ? detail.body.replace(/<[^>]+>/g, ' ') : '';
+        card.setAttribute('data-search-text', (card.textContent + ' ' + detailText).toLowerCase());
+      });
+      videoSearch.addEventListener('input', function () {
+        var query = videoSearch.value.trim().toLowerCase();
+        var words = query.split(/\s+/).filter(Boolean);
+        var visible = 0;
+        cards.forEach(function (card) {
+          var text = card.getAttribute('data-search-text') || '';
+          var match = words.every(function (word) { return text.indexOf(word) > -1; });
+          card.style.display = match ? '' : 'none';
+          if (match) visible++;
+        });
+        searchEmpty.classList.toggle('show', visible === 0);
+        dotsWrap.style.display = query ? 'none' : '';
+        prevBtn.disabled = !!query;
+        nextBtn.disabled = !!query;
+        carousel.scrollLeft = 0;
+        if (!query) syncCarousel();
+      });
     }
 
     if ('IntersectionObserver' in window) {
