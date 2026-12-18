@@ -800,7 +800,7 @@
           <span class="carousel-hint">Geser untuk melihat video lainnya</span>
           <label class="video-search">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-            <input id="videoSearch" type="search" placeholder="Cari video, contoh anjing, pesawat, Skyline" aria-label="Cari video pilihan">
+            <input id="videoSearch" type="search" placeholder="Cari video, contoh anjing, pesawat, meteorit" aria-label="Cari video pilihan">
           </label>
           <span class="carousel-btns">
             <button class="carousel-btn" type="button" id="carouselPrev" aria-label="Video sebelumnya">‹</button>
@@ -809,6 +809,18 @@
         </div>
         <div class="carousel-wrap">
         <div class="videos" id="videoCarousel">
+          <a class="video" href="https://youtu.be/2wHCa1xZhsA" rel="noopener noreferrer" target="_blank">
+            <span class="thumb">
+              <img src="https://i.ytimg.com/vi/2wHCa1xZhsA/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="Thumbnail video laboratorium bawah laut BURG di GTA 6" loading="lazy">
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="5.2" width="19.6" height="13.6" rx="4" fill="currentColor"/><path d="M10.2 9.3v5.4l4.9-2.7z" fill="#191a1f"/></svg></span>
+            </span>
+            <span class="video-body">
+              <span class="kicker">Misteri GTA 6</span>
+              <h3>Di dasar laut GTA 6 ada laboratorium rahasia yang meneliti meteorit demi hidup abadi</h3>
+              <p>Lima pelampung kuning, lab tenggelam milik Burg Industries, dan brankas berkode 80085 di dasar laut.</p>
+              <span class="read-more" role="button" tabindex="0" data-video-detail="burg">Baca selengkapnya ›</span>
+            </span>
+          </a>
           <a class="video" href="https://youtu.be/EZU-fTfjloQ" rel="noopener noreferrer" target="_blank">
             <span class="thumb">
               <img src="https://i.ytimg.com/vi/EZU-fTfjloQ/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="Thumbnail video Misteri Telepon Nancy di GTA 6" loading="lazy">
@@ -858,7 +870,7 @@
             </span>
           </a>
         </div>
-        <div class="search-empty" id="searchEmpty">Tidak ada video yang cocok dengan kata itu. Coba kata lain, misalnya anjing, pesawat, mobil, atau kode.</div>
+        <div class="search-empty" id="searchEmpty">Tidak ada video yang cocok dengan kata itu. Coba kata lain, misalnya anjing, pesawat, mobil, meteorit, atau kode.</div>
         <div class="carousel-dots" id="carouselDots"></div>
         </div>
       </section>
@@ -1326,6 +1338,33 @@
 
 
 
+    videoDetails.burg = {
+      kicker: 'Misteri GTA 6',
+      title: 'Di dasar laut GTA 6 ada laboratorium rahasia yang meneliti meteorit demi hidup abadi',
+      watch: 'https://youtu.be/2wHCa1xZhsA',
+      body:
+        '<h4>Tentang video ini</h4>' +
+        '<p>Video ini membahas lima laboratorium bawah laut milik <b>Burg Industries</b> yang tersembunyi di bawah pelampung kuning dan tidak ditandai di peta sebelum kamu menemukannya. Dari laptop di dalam lab, ketahuan perusahaan milik CEO <b>Zanda Burg</b> ini memanen meteorit dari dasar laut demi regenerasi sel dan hidup abadi. Jadi ini bukan sekadar tempat loot, tapi misteri perusahaan yang mengejar keabadian.</p>' +
+        '<h4>Cara lengkapnya</h4>' +
+        '<ol>' +
+        '<li><b>Siapkan perlengkapan menyelam.</b> Scuba bisa didapat sejak chapter 1 Island Dreams, dari Kenton di Island Dreams Boat Charters, Key Lento.</li>' +
+        '<li><b>Cari lima pelampung kuningnya.</b> Tiga lab ada di Mariana County sekitar Mile Zero dan Key Lento, satu di Kelly County sebelah barat Wild Hog Point, dan satu di Leonard County sebelah timur Little Hardin Island.</li>' +
+        '<li><b>Masuk lewat hatch di bawah bangunan bertuliskan BURG.</b> Dari hatch itu kamu naik ke moon pool, lalu masuk ke interior lab yang kering dan terang.</li>' +
+        '<li><b>Baca laptop dan email di dalam lab.</b> Di lab utara Mile Zero ada email Departemen Kehakiman dan terminal pengawasan FIB, tanda lab ini sedang diawasi.</li>' +
+        '<li><b>Buka satu satunya brankas di lab barat Mile Zero dengan kode 80085.</b> Kodenya didapat dari rantai pesan komputer, isinya spesimen meteorit, dan fragmen kedua ada di dasar laut di bawah lab itu.</li>' +
+        '<li><b>Kumpulkan total enam meteorit dari lima lab, lalu jual ke Kapten Kenton di Key Lento.</b> Sekalian cek dasar laut di bawah lab timur Little Hardin Island, ada gelang kuno Ancient Bracelet di sana.</li>' +
+        '</ol>' +
+        '<h4>Yang perlu diperhatikan</h4>' +
+        '<ul>' +
+        '<li>Harga jual meteorit tidak disebutkan di video karena panduan panduan belum sepakat angkanya.</li>' +
+        '<li>Penomoran lab berbeda antar panduan, jadi video ini memakai nama lokasi supaya kamu tidak bingung.</li>' +
+        '<li>Email dari Zanda Burg berisi puisi empat baris yang jadi awal misteri Four Horses dan Evergreen Cabin, jadi ceritanya kemungkinan bersambung.</li>' +
+        '<li>Lima lab ini termasuk dalam 33 Underwater Discoveries yang wajib untuk menyelesaikan game 100 persen.</li>' +
+        '</ul>' +
+        '<h4>Kesimpulannya</h4>' +
+        '<p>Lima pelampung kuning menyembunyikan lab tenggelam, brankas berkode 80085, dan enam meteorit yang bisa dijual. Pertanyaan besarnya tetap sama: Zanda Burg benar mencari obat awet muda, atau ada sesuatu lain di meteorit itu?</p>'
+    };
+
     videoDetails.nancy = {
       kicker: 'Misteri GTA 6',
       title: 'Di GTA 6 ada perempuan misterius yang menelepon Jason dan tahu masa lalunya',
@@ -1412,7 +1451,7 @@
     var videoSearch = document.getElementById('videoSearch');
     if (videoSearch && carousel) {
       var searchEmpty = document.getElementById('searchEmpty');
-      var detailKeys = ['nancy', 'sayap', 'dog', 'ff'];
+      var detailKeys = ['burg', 'nancy', 'sayap', 'dog', 'ff'];
       cards.forEach(function (card, i) {
         var detail = videoDetails[detailKeys[i]];
         var detailText = detail ? detail.body.replace(/<[^>]+>/g, ' ') : '';
