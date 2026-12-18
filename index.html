@@ -312,6 +312,7 @@
     .news-src { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 11px; color: var(--faint); font-size: .8rem; }
     .news-src a { color: var(--blue); font-weight: 700; text-decoration: none; }
     .news-src a:hover { text-decoration: underline; }
+    .news-card .read-more { margin-top: 13px; }
     .cal { display: grid; gap: 9px; }
     .cal-row {
       display: flex; gap: 14px; align-items: center; border: 1px solid var(--line);
@@ -698,6 +699,7 @@
             <h3>Mobile Legends masuk Season 43, M8 World Championship dimulai</h3>
             <p>Season baru membawa reset rank dan hero baru Dori, sementara fase Wild Card M8 berjalan di Bangkok. Dua momen besar MLBB datang berurutan minggu ini.</p>
             <div class="news-why"><b>Kenapa penting:</b> pemain MLBB sedang aktif aktifnya, momen pas buat konten tips season baru.</div>
+            <button class="read-more" type="button" data-news-detail="mlbb">Baca selengkapnya ›</button>
             <div class="news-src"><span>Sumber: MOONTON dan rangkuman event minggu ini</span><a href="https://zone.voidgame.store/games/guides-tips/gaming-weekly-update-14-21-desember-2026-m8-mlbb-steam-winter-sale-dan-event-natal/" rel="noopener">Baca sumbernya</a></div>
           </article>
           <article class="news-card" data-cat="mobile event">
@@ -705,6 +707,7 @@
             <h3>Free Fire OB56 Winterlands sudah rilis</h3>
             <p>Update musim dingin Free Fire membawa suasana dan event baru yang berjalan sampai awal Januari.</p>
             <div class="news-why"><b>Kenapa penting:</b> event terbatas seperti ini biasanya ramai dicari panduannya.</div>
+            <button class="read-more" type="button" data-news-detail="ff">Baca selengkapnya ›</button>
             <div class="news-src"><span>Sumber: Garena</span><a href="https://zone.voidgame.store/games/guides-tips/gaming-weekly-update-14-21-desember-2026-m8-mlbb-steam-winter-sale-dan-event-natal/" rel="noopener">Baca sumbernya</a></div>
           </article>
           <article class="news-card" data-cat="pc event">
@@ -712,6 +715,7 @@
             <h3>Steam Winter Sale dimulai, diskon besar akhir tahun</h3>
             <p>Periode diskon paling ditunggu gamer PC sudah dibuka dan berjalan sampai awal Januari.</p>
             <div class="news-why"><b>Kenapa penting:</b> waktunya berburu game murah, daftar rekomendasi biasanya ramai dibagikan.</div>
+            <button class="read-more" type="button" data-news-detail="steam">Baca selengkapnya ›</button>
             <div class="news-src"><span>Sumber: Steam</span><a href="https://zone.voidgame.store/games/guides-tips/gaming-weekly-update-14-21-desember-2026-m8-mlbb-steam-winter-sale-dan-event-natal/" rel="noopener">Baca sumbernya</a></div>
           </article>
           <article class="news-card" data-cat="pc">
@@ -719,6 +723,7 @@
             <h3>Path of Exile 2 lagi naik di Steam</h3>
             <p>Game action RPG ini masuk daftar trending Steam minggu ini dan pemainnya terus bertambah.</p>
             <div class="news-why"><b>Kenapa penting:</b> game yang sedang naik daun seperti ini enak dibahas sebelum makin ramai.</div>
+            <button class="read-more" type="button" data-news-detail="poe">Baca selengkapnya ›</button>
             <div class="news-src"><span>Sumber: daftar trending Steam</span><a href="https://gamebrott.com/game-trending-saat-ini-di-steam/" rel="noopener">Baca sumbernya</a></div>
           </article>
           <article class="news-card" data-cat="konsol">
@@ -726,7 +731,8 @@
             <h3>GTA 6 menang Game of the Year dan delapan penghargaan</h3>
             <p>GTA 6 membawa pulang delapan trofi di The Game Awards 2026, termasuk Game of the Year.</p>
             <div class="news-why"><b>Kenapa penting:</b> kabar besar saja yang masuk, GTA 6 tidak mendominasi kolom ini.</div>
-            <div class="news-src"><span>Sumber: The Game Awards</span><a href="https://www.gtaclip.app/news/" rel="noopener">Baca sumbernya</a></div>
+            <button class="read-more" type="button" data-news-detail="gta">Baca selengkapnya ›</button>
+            <div class="news-src"><span>Sumber: The Game Awards</span><a href="https://www.nme.com/news/gaming-news/game-awards-2026-winners-grand-theft-auto-6-legend-zelda-3978558" rel="noopener">Baca sumbernya</a></div>
           </article>
         </div>
         <p class="cal-note">Kabar pilihan diperbarui berkala mengikuti game yang sedang trending. Ringkasannya ditulis dengan bahasa sendiri dan sumber aslinya selalu ditautkan.</p>
@@ -1161,7 +1167,9 @@
       document.getElementById('modalKicker').textContent = detail.kicker;
       document.getElementById('modalTitle').innerHTML = detail.title;
       document.getElementById('modalBody').innerHTML = detail.body;
-      document.getElementById('modalWatch').href = detail.watch;
+      var watchBtn = document.getElementById('modalWatch');
+      watchBtn.href = detail.watch;
+      watchBtn.textContent = 'Tonton videonya di YouTube';
       modalBackdrop.classList.add('open');
       modalBackdrop.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -1193,6 +1201,129 @@
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') closeVideoModal();
     });
+
+    var newsDetails = {
+      mlbb: {
+        kicker: 'Mobile, Esports, Fakta',
+        title: 'Mobile Legends masuk Season 43, M8 World Championship dimulai',
+        watch: 'https://zone.voidgame.store/games/guides-tips/gaming-weekly-update-14-21-desember-2026-m8-mlbb-steam-winter-sale-dan-event-natal/',
+        body:
+          '<h4>Apa yang terjadi</h4>' +
+          '<p>Mobile Legends resmi memasuki <b>Season 43 Whimsical Tour</b> pada 16 Desember 2026. Seperti pergantian season biasanya, rank pemain di reset dan perjalanan push rank dimulai lagi dari awal. Bersamaan dengan itu MOONTON memperkenalkan hero baru bernama <b>Dori</b>, mode Bang Bang dengan variasi gameplay yang berganti tiap minggu, serta penyempurnaan sistem persiapan pertandingan dan kontrol permainan.</p>' +
+          '<p>Sehari setelahnya, 17 Desember 2026, perjalanan menuju gelar juara dunia Mobile Legends dimulai lewat fase <b>Wild Card M8 World Championship</b> di Bangkok, Thailand, yang berjalan sampai 20 Desember 2026. Fase ini adalah pintu masuk bagi tim tim yang memperebutkan tempat di babak utama kejuaraan dunia.</p>' +
+          '<h4>Detail pentingnya</h4>' +
+          '<ul>' +
+          '<li><b>Season 43 mulai 16 Desember 2026</b> dengan reset rank, jadi awal season adalah momen paling ramai untuk push rank.</li>' +
+          '<li><b>Hero baru Dori</b> ikut diperkenalkan, dan meta permainan berpotensi berubah mengikuti kehadirannya.</li>' +
+          '<li><b>Mode Bang Bang</b> menghadirkan variasi gameplay mingguan, jadi ada alasan login tiap minggu selain ranked.</li>' +
+          '<li><b>Wild Card M8 di Bangkok, 17 sampai 20 Desember 2026.</b> Jadwal pertandingan resminya bisa dipantau lewat situs MLBB Esports.</li>' +
+          '<li>Ada juga event skin Elite Natan Tempus Admiral lewat misi pertandingan pada 18 Desember 2026 sampai 17 Januari 2027 waktu server, untuk wilayah yang memenuhi ketentuan kolaborasi.</li>' +
+          '</ul>' +
+          '<h4>Kenapa ini ramai</h4>' +
+          '<p>Dua momen besar MLBB datang berurutan dalam satu minggu: season baru untuk pemain biasa dan kejuaraan dunia untuk penonton esports. Sumber rangkuman minggu ini menyebut awal season sebagai momentum yang tepat untuk mempelajari perubahan meta sebelum melanjutkan push rank, sementara penggemar esports disarankan memantau Wild Card M8 pada 17 sampai 20 Desember.</p>' +
+          '<h4>Yang perlu diperhatikan</h4>' +
+          '<p>Ketersediaan event, hadiah, dan jadwal bisa berbeda menurut region dan server, jadi selalu periksa pengumuman resmi di dalam game. Ringkasan ini ditulis ulang dengan bahasa sendiri dari rangkuman event minggu ini yang merujuk pengumuman MOONTON.</p>'
+      },
+      ff: {
+        kicker: 'Mobile, Event, Fakta',
+        title: 'Free Fire OB56 Winterlands sudah rilis',
+        watch: 'https://zone.voidgame.store/games/guides-tips/gaming-weekly-update-14-21-desember-2026-m8-mlbb-steam-winter-sale-dan-event-natal/',
+        body:
+          '<h4>Apa yang terjadi</h4>' +
+          '<p>Garena resmi merilis pembaruan <b>OB56</b> sekaligus menghadirkan event musim dingin <b>Winterlands: Before Dawn</b>, yang berlangsung pada 16 Desember 2026 sampai 5 Januari 2027. Ini adalah pembaruan bertema musim dingin untuk menutup tahun, sejalan dengan event Natal dan Tahun Baru di banyak game mobile minggu ini.</p>' +
+          '<h4>Isi pembaruannya</h4>' +
+          '<ul>' +
+          '<li><b>Karakter baru bernama Frey</b> ikut hadir di pembaruan ini.</li>' +
+          '<li><b>Frost Castle</b> muncul di peta Bermuda sebagai lokasi bertema musim dingin.</li>' +
+          '<li><b>Aktivitas penyelamatan Yeti</b> menjadi salah satu kegiatan event yang bisa dimainkan.</li>' +
+          '<li><b>Hadiah kosmetik bertema musim dingin</b> tersedia selama periode event.</li>' +
+          '<li><b>Legendary Bundle Dawn Destroyer dan Dawn Creator</b> menjadi hadiah unggulan kosmetiknya.</li>' +
+          '</ul>' +
+          '<h4>Kenapa ini ramai</h4>' +
+          '<p>Event terbatas seperti Winterlands biasanya ramai dicari panduannya karena hadiahnya hanya tersedia selama periode tertentu. Rangkuman minggu ini menyarankan pemain mobile memprioritaskan misi harian Winterlands dan hadiah gratis yang memenuhi syarat sebelum event berakhir pada 5 Januari 2027.</p>' +
+          '<h4>Yang perlu diperhatikan</h4>' +
+          '<p>Perlu dibedakan, event Free Fire Brazil dengan skin M7 Rin pada 14 sampai 27 Desember 2026 adalah event regional khusus server Brazil dan tidak otomatis berlaku di Indonesia. Ketersediaan event, hadiah, harga, dan jadwal dapat berbeda berdasarkan region dan server, jadi periksa pengumuman resmi di dalam game. Ringkasan ini ditulis ulang dengan bahasa sendiri dari rangkuman yang merujuk pengumuman Garena.</p>'
+      },
+      steam: {
+        kicker: 'PC, Event, Fakta',
+        title: 'Steam Winter Sale dimulai, diskon besar akhir tahun',
+        watch: 'https://zone.voidgame.store/games/guides-tips/gaming-weekly-update-14-21-desember-2026-m8-mlbb-steam-winter-sale-dan-event-natal/',
+        body:
+          '<h4>Apa yang terjadi</h4>' +
+          '<p><b>Steam Winter Sale 2026</b> berlangsung pada 17 Desember 2026 sampai 4 Januari 2027 pukul 10.00 waktu Pasifik, yang berarti batas akhirnya <b>5 Januari 2027 pukul 01.00 WIB</b>. Ini salah satu periode diskon paling dinantikan gamer PC setiap akhir tahun, dan berbagai game peserta mendapatkan penawaran diskon selama periode itu.</p>' +
+          '<h4>Detail pentingnya</h4>' +
+          '<ul>' +
+          '<li><b>Periode:</b> 17 Desember 2026 sampai 5 Januari 2027 pukul 01.00 WIB.</li>' +
+          '<li><b>Steam Awards 2026:</b> pengguna juga bisa memberikan suara untuk game favoritnya selama sale berjalan.</li>' +
+          '<li><b>Saran sumbernya:</b> periksa wishlist dan bandingkan riwayat harga sebelum membeli, supaya anggaran gaming akhir tahun tetap terkendali dan tidak terjebak diskon yang sebenarnya biasa saja.</li>' +
+          '</ul>' +
+          '<h4>Kenapa ini ramai</h4>' +
+          '<p>Winter Sale adalah momen berburu game murah terbesar di Steam, jadi daftar rekomendasi dan perbandingan harga biasanya ramai dibagikan. Buat yang sudah lama menyimpan game di wishlist, ini waktu yang tepat untuk mengecek apakah harganya benar benar turun ke titik terendah.</p>' +
+          '<h4>Yang perlu diperhatikan</h4>' +
+          '<p>Besaran diskon tiap game berbeda dan bisa berubah mengikuti penerbitnya, jadi harga final selalu yang tampil di halaman Steam saat kamu membeli. Ringkasan ini ditulis ulang dengan bahasa sendiri dari rangkuman yang merujuk pengumuman Steamworks.</p>'
+      },
+      poe: {
+        kicker: 'PC, Fakta',
+        title: 'Path of Exile 2 lagi naik di Steam',
+        watch: 'https://gamebrott.com/game-trending-saat-ini-di-steam/',
+        body:
+          '<h4>Apa yang terjadi</h4>' +
+          '<p><b>Path of Exile 2</b> masuk daftar 10 game trending di Steam untuk minggu 14 Desember 2026, berada di urutan ketiga daftar tersebut. Daftar ini disusun dari data popularitas Steam yang dirilis ke publik dan bisa dilihat lewat SteamDB, jadi posisinya mencerminkan game yang sedang ramai dimainkan saat ini.</p>' +
+          '<h4>Game-nya seperti apa</h4>' +
+          '<p>Path of Exile 2 adalah game action RPG generasi baru buatan Grinding Gear Games yang mendukung co-op sampai enam pemain. Berlatar beberapa tahun setelah Path of Exile pertama, kamu kembali ke dunia gelap Wraeclast untuk menghentikan korupsi yang terus menyebar.</p>' +
+          '<ul>' +
+          '<li><b>Campaign baru dengan enam act</b>, 200 lokasi berbeda, 800 monster, dan lebih dari 100 boss.</li>' +
+          '<li><b>Sepuluh character class</b>, dua class untuk tiap kombinasi Strength, Dexterity, dan Intelligence.</li>' +
+          '<li>Tiap class punya gaya main berbeda, tetapi pilihan class hanyalah titik awal. Kamu bisa menggabungkan skill dari berbagai class untuk merakit character build yang paling pas buatmu.</li>' +
+          '</ul>' +
+          '<h4>Kenapa ini ramai</h4>' +
+          '<p>Daftar trending mingguan ini tidak hanya berisi game baru rilis, ada juga game lama dan yang masih early access, dan hanya sepuluh yang paling populer yang diambil. Path of Exile 2 bisa menembus urutan ketiga di tengah nama nama lain seperti Monster Hunter Wilds Ascendance Beta Test di urutan kedua, yang menunjukkan pemainnya sedang aktif aktifnya minggu ini.</p>' +
+          '<h4>Yang perlu diperhatikan</h4>' +
+          '<p>Daftar trending berubah tiap minggu mengikuti data popularitas Steam, jadi posisi ini adalah potret minggu 14 Desember 2026, bukan peringkat tetap. Ringkasan ini ditulis ulang dengan bahasa sendiri dari daftar trending Steam Gamebrott.</p>'
+      },
+      gta: {
+        kicker: 'Konsol, Fakta',
+        title: 'GTA 6 menang Game of the Year dan delapan penghargaan',
+        watch: 'https://www.nme.com/news/gaming-news/game-awards-2026-winners-grand-theft-auto-6-legend-zelda-3978558',
+        body:
+          '<h4>Apa yang terjadi</h4>' +
+          '<p>Grand Theft Auto VI menjadi pemenang terbesar <b>The Game Awards 2026</b> yang digelar 10 Desember 2026. GTA 6 membawa pulang <b>delapan trofi</b>, ditambah dua kemenangan Most Anticipated Game pada 2024 dan 2025, sehingga total sepuluh kemenangannya menjadikannya game dengan penghargaan terbanyak dalam sejarah The Game Awards.</p>' +
+          '<h4>Delapan penghargaannya</h4>' +
+          '<ul>' +
+          '<li><b>Game of the Year</b>, penghargaan tertinggi ajang ini, mengalahkan 007 First Light, Control Resonant, Phantom Blade Zero, Resident Evil Requiem, dan The Legend of Zelda: Ocarina of Time.</li>' +
+          '<li><b>Best Game Direction</b></li>' +
+          '<li><b>Best Narrative</b></li>' +
+          '<li><b>Best Score and Music</b></li>' +
+          '<li><b>Best Audio Design</b></li>' +
+          '<li><b>Best Performance</b> untuk Manni L. Perez sebagai Lucia Caminos.</li>' +
+          '<li><b>Best Action/Adventure Game</b></li>' +
+          '<li><b>Players Voice</b>, kategori pilihan penggemar.</li>' +
+          '</ul>' +
+          '<h4>Satu satunya yang lepas</h4>' +
+          '<p>Satu kategori yang tidak dimenangkan GTA 6 adalah <b>Best Art Direction</b>, yang jatuh ke The Legend of Zelda: Ocarina of Time. Kemenangan Game of the Year ini juga yang pertama untuk Rockstar, setelah Red Dead Redemption 2 kalah dari God of War pada 2018. Tahun sebelumnya, Clair Obscur: Expedition 33 adalah game dengan trofi terbanyak dalam sejarah ajang ini dengan sembilan trofi, dan rekor total itu kini dilewati GTA 6.</p>' +
+          '<h4>Yang perlu diperhatikan</h4>' +
+          '<p>Kabar ini masuk kolom kabar karena skalanya besar, sesuai arah Perslogy yang membahas berbagai game trending dan GTA 6 hanya muncul bila ada kabar besar. Ringkasan ini ditulis ulang dengan bahasa sendiri dari liputan pemenang The Game Awards 2026.</p>'
+      }
+    };
+    document.querySelectorAll('[data-news-detail]').forEach(function (btn) {
+      btn.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var detail = newsDetails[btn.getAttribute('data-news-detail')];
+        if (!detail) return;
+        document.getElementById('modalKicker').textContent = detail.kicker;
+        document.getElementById('modalTitle').innerHTML = detail.title;
+        document.getElementById('modalBody').innerHTML = detail.body;
+        var watchBtn = document.getElementById('modalWatch');
+        watchBtn.href = detail.watch;
+        watchBtn.textContent = 'Baca berita aslinya';
+        modalBackdrop.classList.add('open');
+        modalBackdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        modalBackdrop.querySelector('.modal').scrollTop = 0;
+      });
+    });
+
 
 
     videoDetails.nancy = {
