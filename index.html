@@ -546,6 +546,47 @@
       .modal { max-height: 92vh; padding: 22px 19px 20px; border-radius: 22px; }
       .modal h3 { font-size: 1.22rem; }
     }
+    .carousel-wrap { position: relative; }
+    .videos {
+      display: flex; grid-template-columns: none; gap: 14px;
+      overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 4px 4px 14px; margin: 0 -4px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      cursor: grab;
+    }
+    .videos::-webkit-scrollbar { display: none; }
+    .videos.dragging { cursor: grabbing; scroll-snap-type: none; }
+    .videos .video { flex: 0 0 min(82%, 350px); scroll-snap-align: start; }
+    .carousel-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .carousel-hint { color: var(--faint); font-size: .84rem; }
+    .carousel-btns { display: flex; gap: 8px; }
+    .carousel-btn {
+      width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+      border: 1px solid var(--line); background: rgba(20,21,25,.74); color: var(--text);
+      font-size: 1.15rem; line-height: 1; font-family: inherit;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      transition: background .18s ease, transform .18s ease, opacity .18s ease;
+    }
+    .carousel-btn:hover { transform: translateY(-1px); background: rgba(38,39,46,.9); }
+    .carousel-btn:disabled { opacity: .35; cursor: default; transform: none; }
+    html[data-theme="light"] .carousel-btn { background: rgba(255,253,248,.88); }
+    html[data-theme="light"] .carousel-btn:hover { background: rgba(255,255,255,.98); }
+    .carousel-dots { display: flex; justify-content: center; gap: 7px; margin-top: 2px; }
+    .carousel-dot {
+      width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0;
+      background: rgba(255,255,255,.28); cursor: pointer; transition: width .2s ease, background .2s ease;
+    }
+    .carousel-dot.on { width: 24px; background: var(--accent); }
+    html[data-theme="light"] .carousel-dot { background: rgba(38,35,27,.25); }
+    html[data-theme="light"] .carousel-dot.on { background: #9a7b2d; }
+    @media (min-width: 900px) {
+      .videos .video { flex-basis: 368px; }
+    }
+    @media (max-width: 680px) {
+      .videos { grid-template-columns: none; }
+      .videos .video { flex-basis: 84%; }
+    }
+    .videos .video:nth-child(4) .kicker { color: var(--pink); }
   </style>
 </head>
 <body>
@@ -722,10 +763,30 @@
         <div class="section-head">
           <div>
             <h2 id="judul-video">Video pilihan</h2>
-            <p>Tiga video YouTube terbaru untuk mulai mengenal gaya Perslogy, dari trik unik sampai misteri di tengah laut Leonida.</p>
+            <p>Video YouTube pilihan untuk mulai mengenal gaya Perslogy, dari misteri telepon tak dikenal sampai trik unik di Leonida. Geser untuk melihat semuanya.</p>
           </div>
         </div>
-        <div class="videos">
+        <div class="carousel-nav">
+          <span class="carousel-hint">Geser untuk melihat video lainnya</span>
+          <span class="carousel-btns">
+            <button class="carousel-btn" type="button" id="carouselPrev" aria-label="Video sebelumnya">‹</button>
+            <button class="carousel-btn" type="button" id="carouselNext" aria-label="Video berikutnya">›</button>
+          </span>
+        </div>
+        <div class="carousel-wrap">
+        <div class="videos" id="videoCarousel">
+          <a class="video" href="https://youtu.be/EZU-fTfjloQ" rel="noopener">
+            <span class="thumb">
+              <img src="https://i.ytimg.com/vi/EZU-fTfjloQ/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="Thumbnail video Misteri Telepon Nancy di GTA 6" loading="lazy">
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="5.2" width="19.6" height="13.6" rx="4" fill="currentColor"/><path d="M10.2 9.3v5.4l4.9-2.7z" fill="#191a1f"/></svg></span>
+            </span>
+            <span class="video-body">
+              <span class="kicker">Misteri GTA 6</span>
+              <h3>Di GTA 6 ada perempuan misterius yang menelepon Jason dan tahu masa lalunya</h3>
+              <p>Telepon dari nomor tak dikenal, menara radio tua, dan kode garasi yang membuka hadiah tersembunyi.</p>
+              <span class="read-more" role="button" tabindex="0" data-video-detail="nancy">Baca selengkapnya ›</span>
+            </span>
+          </a>
           <a class="video" href="https://youtu.be/m8uW8tnZvDc" rel="noopener">
             <span class="thumb">
               <img src="https://i.ytimg.com/vi/m8uW8tnZvDc/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="Thumbnail video naik sayap pesawat di GTA 6" loading="lazy">
@@ -762,6 +823,8 @@
               <span class="read-more" role="button" tabindex="0" data-video-detail="ff">Baca selengkapnya ›</span>
             </span>
           </a>
+        </div>
+        <div class="carousel-dots" id="carouselDots"></div>
         </div>
       </section>
 
@@ -1101,6 +1164,89 @@
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') closeVideoModal();
     });
+
+
+    videoDetails.nancy = {
+      kicker: 'Misteri GTA 6',
+      title: 'Di GTA 6 ada perempuan misterius yang menelepon Jason dan tahu masa lalunya',
+      watch: 'https://youtu.be/EZU-fTfjloQ',
+      body:
+        '<h4>Tentang video ini</h4>' +
+        '<p>Video ini membahas misteri telepon tak dikenal di GTA 6. Jason menerima panggilan dari perempuan misterius yang sepertinya tahu masa lalunya, termasuk masa dinas militernya. Jejaknya mengarah ke menara radio tua di Manifest Canyon dan sosok yang diduga bernama <b>Nancy</b>. Game-nya sendiri tidak menyebut nama Nancy secara terang terangan, jadi video ini memakai kata diduga supaya tidak mengklaim lebih dari yang ditunjukkan game.</p>' +
+        '<h4>Cara lengkapnya</h4>' +
+        '<ol>' +
+        '<li><b>Terima telepon misteriusnya.</b> Penelepon tak dikenal ini tahu hal hal pribadi soal Jason, dan dari situlah misterinya mulai.</li>' +
+        '<li><b>Ikuti jejaknya ke menara radio Manifest Canyon.</b> Di sekitar menara tua ini petunjuknya berkumpul dan mengarah ke sosok Nancy.</li>' +
+        '<li><b>Temukan garasi tersembunyinya.</b> Jejak dari menara radio membawamu ke garasi yang terkunci dengan keypad kode.</li>' +
+        '<li><b>Masukkan kode 6156.</b> Garasinya terbuka dan di dalamnya ada <b>jeep putih gratis</b> yang bisa kamu ambil.</li>' +
+        '<li><b>Perhatikan kode kedua, 7522.</b> Ada kode lain yang sampai sekarang belum terpecahkan maksudnya, jadi misteri ini belum benar benar selesai.</li>' +
+        '</ol>' +
+        '<h4>Yang perlu diperhatikan</h4>' +
+        '<ul>' +
+        '<li>Nama Nancy adalah dugaan dari petunjuk yang ada, bukan nama yang disebut langsung oleh game.</li>' +
+        '<li>Jumlah uang di garasi tidak disebutkan di video karena panduan panduan berbeda angka.</li>' +
+        '<li>Kode 7522 masih jadi tanda tanya, bisa jadi kunci rahasia lanjutan yang belum ditemukan pemain.</li>' +
+        '</ul>' +
+        '<h4>Kesimpulannya</h4>' +
+        '<p>Satu telepon misterius membuka rantai petunjuk dari menara radio sampai garasi berkode 6156 dengan jeep gratis di dalamnya. Dan karena kode 7522 belum terpecahkan, cerita Nancy kemungkinan belum berakhir di sini.</p>'
+    };
+
+    var carousel = document.getElementById('videoCarousel');
+    if (carousel) {
+      var cards = carousel.querySelectorAll('.video');
+      var dotsWrap = document.getElementById('carouselDots');
+      var prevBtn = document.getElementById('carouselPrev');
+      var nextBtn = document.getElementById('carouselNext');
+      cards.forEach(function (_, i) {
+        var dot = document.createElement('button');
+        dot.className = 'carousel-dot' + (i === 0 ? ' on' : '');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', 'Ke video ' + (i + 1));
+        dot.addEventListener('click', function () {
+          cards[i].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+        });
+        dotsWrap.appendChild(dot);
+      });
+      function carouselStep() {
+        return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : carousel.clientWidth;
+      }
+      function syncCarousel() {
+        var max = carousel.scrollWidth - carousel.clientWidth;
+        prevBtn.disabled = carousel.scrollLeft <= 4;
+        nextBtn.disabled = carousel.scrollLeft >= max - 4;
+        var index = Math.round(carousel.scrollLeft / carouselStep());
+        dotsWrap.querySelectorAll('.carousel-dot').forEach(function (dot, i) {
+          dot.classList.toggle('on', i === Math.min(index, cards.length - 1));
+        });
+      }
+      prevBtn.addEventListener('click', function () { carousel.scrollBy({ left: -carouselStep(), behavior: 'smooth' }); });
+      nextBtn.addEventListener('click', function () { carousel.scrollBy({ left: carouselStep(), behavior: 'smooth' }); });
+      carousel.addEventListener('scroll', syncCarousel, { passive: true });
+      var dragStartX = 0, dragStartScroll = 0, dragging = false, dragMoved = false;
+      carousel.addEventListener('pointerdown', function (event) {
+        if (event.pointerType !== 'mouse') return;
+        dragging = true; dragMoved = false;
+        dragStartX = event.clientX; dragStartScroll = carousel.scrollLeft;
+        carousel.classList.add('dragging');
+      });
+      window.addEventListener('pointermove', function (event) {
+        if (!dragging) return;
+        var dx = event.clientX - dragStartX;
+        if (Math.abs(dx) > 6) dragMoved = true;
+        carousel.scrollLeft = dragStartScroll - dx;
+      });
+      window.addEventListener('pointerup', function () {
+        if (!dragging) return;
+        dragging = false;
+        carousel.classList.remove('dragging');
+        if (dragMoved) {
+          var block = function (event) { event.preventDefault(); event.stopPropagation(); };
+          carousel.addEventListener('click', block, { capture: true, once: true });
+          setTimeout(function () { carousel.removeEventListener('click', block, { capture: true }); }, 50);
+        }
+      });
+      syncCarousel();
+    }
 
     if ('IntersectionObserver' in window) {
       var observer = new IntersectionObserver(function (entries) {
