@@ -1237,13 +1237,13 @@
         dotsWrap.appendChild(dot);
       });
       function carouselStep() {
-        return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : carousel.clientWidth;
+        return cards.length ? cards[0].offsetWidth + 14 : carousel.clientWidth;
       }
       function syncCarousel() {
         var max = carousel.scrollWidth - carousel.clientWidth;
         prevBtn.disabled = carousel.scrollLeft <= 4;
         nextBtn.disabled = carousel.scrollLeft >= max - 4;
-        var index = Math.round(carousel.scrollLeft / carouselStep());
+        var index = max > 0 ? Math.round((carousel.scrollLeft / max) * (cards.length - 1)) : 0;
         dotsWrap.querySelectorAll('.carousel-dot').forEach(function (dot, i) {
           dot.classList.toggle('on', i === Math.min(index, cards.length - 1));
         });
@@ -1291,9 +1291,17 @@
         var query = videoSearch.value.trim().toLowerCase();
         var words = query.split(/\s+/).filter(Boolean);
         var visible = 0;
+        var titleMatches = [];
+        var detailMatches = [];
         cards.forEach(function (card) {
-          var text = card.getAttribute('data-search-text') || '';
-          var match = words.every(function (word) { return text.indexOf(word) > -1; });
+          var titleText = card.textContent.toLowerCase();
+          var fullText = card.getAttribute('data-search-text') || '';
+          if (words.every(function (word) { return titleText.indexOf(word) > -1; })) titleMatches.push(card);
+          else if (words.every(function (word) { return fullText.indexOf(word) > -1; })) detailMatches.push(card);
+        });
+        var shown = titleMatches.length ? titleMatches : detailMatches;
+        cards.forEach(function (card) {
+          var match = shown.indexOf(card) > -1;
           card.style.display = match ? '' : 'none';
           if (match) visible++;
         });
