@@ -499,6 +499,53 @@
     html[data-theme="light"] .section-head h2,
     html[data-theme="light"] .section-head p,
     html[data-theme="light"] footer { text-shadow: 0 1px 12px rgba(255,253,248,.8); }
+    .read-more {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 13px;
+      padding: 9px 15px; border: 1px solid rgba(227,207,154,.45); border-radius: 999px;
+      color: var(--accent); font-size: .84rem; font-weight: 750; cursor: pointer;
+      background: rgba(227,207,154,.08); transition: background .18s ease, transform .18s ease;
+    }
+    .read-more:hover { background: rgba(227,207,154,.18); transform: translateY(-1px); }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50; display: none;
+      align-items: center; justify-content: center; padding: 18px;
+      background: rgba(10,10,13,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(100%, 680px); max-height: min(88vh, 860px); overflow-y: auto;
+      border: 1px solid var(--line); border-radius: 24px; padding: 26px 26px 24px;
+      background: linear-gradient(160deg, rgba(34,35,42,.97), rgba(20,21,25,.97));
+      box-shadow: 0 34px 90px rgba(0,0,0,.55); color: var(--text);
+      animation: modalIn .22s ease;
+    }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .modal-kicker { color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .modal h3 { margin: 8px 0 0; font-size: 1.42rem; line-height: 1.35; letter-spacing: -.02em; }
+    .modal-close {
+      flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+      border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--text);
+      font-size: 1.05rem; line-height: 1; font-family: inherit;
+    }
+    .modal-close:hover { background: rgba(255,255,255,.13); }
+    .modal h4 { margin: 22px 0 8px; font-size: 1rem; color: var(--accent); letter-spacing: -.01em; }
+    .modal p { margin: 0 0 10px; color: var(--muted); line-height: 1.75; font-size: .95rem; }
+    .modal ol, .modal ul { margin: 0 0 6px; padding-left: 20px; color: var(--muted); line-height: 1.75; font-size: .95rem; }
+    .modal li { margin-bottom: 7px; }
+    .modal li b, .modal p b { color: var(--text); }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+    html[data-theme="light"] .modal {
+      background: linear-gradient(160deg, rgba(255,253,248,.98), rgba(246,243,236,.98));
+      box-shadow: 0 34px 90px rgba(96,78,38,.3);
+    }
+    html[data-theme="light"] .modal-close { background: rgba(38,35,27,.06); }
+    html[data-theme="light"] .read-more { background: rgba(154,123,45,.1); border-color: rgba(154,123,45,.45); }
+    @media (max-width: 680px) {
+      .modal-backdrop { padding: 10px; align-items: flex-end; }
+      .modal { max-height: 92vh; padding: 22px 19px 20px; border-radius: 22px; }
+      .modal h3 { font-size: 1.22rem; }
+    }
   </style>
 </head>
 <body>
@@ -688,6 +735,7 @@
               <span class="kicker">Tips dan trik</span>
               <h3>Berani berdiri di sayap pesawat yang sedang terbang di GTA 6?</h3>
               <p>Cara naik ke sayap pesawat dan apa yang terjadi saat pesawatnya sudah melaju.</p>
+              <span class="read-more" role="button" tabindex="0" data-video-detail="sayap">Baca selengkapnya ›</span>
             </span>
           </a>
           <a class="video" href="https://youtu.be/tFCX8yutoZo" rel="noopener">
@@ -699,6 +747,7 @@
               <span class="kicker">Misteri GTA 6</span>
               <h3>Penyelamat di tengah laut GTA 6 bukan kapal, tapi anjing</h3>
               <p>Pulau kecil, anjing penyelamat, dan rahasia yang tersembunyi jauh dari daratan.</p>
+              <span class="read-more" role="button" tabindex="0" data-video-detail="dog">Baca selengkapnya ›</span>
             </span>
           </a>
           <a class="video" href="https://youtu.be/VNF2Ek5yZVE" rel="noopener">
@@ -710,6 +759,7 @@
               <span class="kicker">Mobil langka</span>
               <h3>Di GTA 6 ada mobil Fast &amp; Furious, dan ada mobil Skyline Brian</h3>
               <p>Mobil ikonik dari film balap yang bisa kamu temukan dan curi di Leonida.</p>
+              <span class="read-more" role="button" tabindex="0" data-video-detail="ff">Baca selengkapnya ›</span>
             </span>
           </a>
         </div>
@@ -814,6 +864,23 @@
     </footer>
   </div>
 
+  <div class="modal-backdrop" id="videoModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker" id="modalKicker"></span>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button class="modal-close" type="button" id="modalClose" aria-label="Tutup">✕</button>
+      </div>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <a class="btn primary" id="modalWatch" href="#" rel="noopener">Tonton videonya di YouTube</a>
+        <button class="btn" type="button" id="modalClose2">Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite">Tautan halaman disalin</div>
 
   <script>
@@ -915,6 +982,124 @@
       var value = document.getElementById('reqInput').value.trim();
       if (!value) { showToast('Tulis request topikmu dulu ya'); return; }
       sendToDm('Halo Perslogy, request topik: ' + value);
+    });
+
+
+    var videoDetails = {
+      sayap: {
+        kicker: 'Tips dan trik',
+        title: 'Berani berdiri di sayap pesawat yang sedang terbang di GTA 6?',
+        watch: 'https://youtu.be/m8uW8tnZvDc',
+        body:
+          '<h4>Tentang video ini</h4>' +
+          '<p>Video ini membahas trik pemain untuk naik ke sayap pesawat penumpang di GTA 6 lalu ikut terbang, sekaligus menjawab pertanyaan besarnya: pesawat itu sebenarnya terbang ke mana? Papan keberangkatan di bandara Vice City menulis tujuan <b>Los Santos, Liberty City, dan Alderney</b>, jadi wajar kalau banyak pemain mengira pesawatnya benar benar pindah kota. Jawabannya ternyata jauh lebih mengejutkan.</p>' +
+          '<h4>Cara lengkapnya</h4>' +
+          '<ol>' +
+          '<li><b>Siapkan kendaraan tinggi</b>, misalnya bus, van, atau truk, lalu bawa masuk ke area Vice City International Airport.</li>' +
+          '<li><b>Parkir kendaraanmu tepat di samping pesawat penumpang</b> yang mau berangkat, sedekat mungkin dengan sayapnya.</li>' +
+          '<li><b>Naik ke atap kendaraan, lalu lompat ke sayap pesawat.</b> Ini trik dan glitch pemain, bukan fitur resmi dari Rockstar.</li>' +
+          '<li><b>Jongkok di dekat badan pesawat, di samping jendela.</b> Posisi ini yang paling aman selama pesawat lepas landas dan berbelok. Di dekat badan pesawat kamu bahkan bisa berdiri dan berjalan di atas sayap.</li>' +
+          '<li><b>Jangan jalan ke ujung sayap.</b> Di ujung sayap kamu gampang terlempar saat pesawat bergerak dan berbelok.</li>' +
+          '<li><b>Nikmati penerbangannya.</b> Pesawat lepas landas, berbelok ke arah laut, lalu terbang lurus melewati awan sekitar empat menit menurut laporan pemain, dengan Vice City mengecil di bawahmu.</li>' +
+          '</ol>' +
+          '<h4>Yang perlu diperhatikan</h4>' +
+          '<ul>' +
+          '<li>Masuk area terlarang bandara bisa membuat polisi mengejarmu, jadi gerak cepat dan jangan lama lama di landasan.</li>' +
+          '<li>Akhir penerbangannya bukan kota lain. Pesawat yang dicoba pemain <b>kehilangan tenaga jauh dari daratan di sekitar batas peta, menukik masuk ke laut, lalu tenggelam pelan pelan</b> tanpa ledakan besar. Kamu selamat, tapi terdampar berenang di samping pesawat yang tenggelam.</li>' +
+          '<li>Belum pasti semua pesawat selalu berakhir begitu, dan update game bisa mengubah jalur terbangnya. Yang diceritakan video ini adalah hasil yang dialami pemain yang mencobanya.</li>' +
+          '</ul>' +
+          '<h4>Kesimpulannya</h4>' +
+          '<p>Tidak ada Los Santos dari penerbangan ini, tujuannya dasar laut. Justru itu yang membuat trik ini seru: kamu dapat pemandangan dari atas sayap selama beberapa menit, lalu ditutup dengan akhir yang tidak terduga. Kalau kamu terdampar di tengah laut setelahnya, siapa tahu yang menyelamatkan kamu anjing naik jet ski, seperti di video Dog Island.</p>'
+      },
+      dog: {
+        kicker: 'Misteri GTA 6',
+        title: 'Penyelamat di tengah laut GTA 6 bukan kapal, tapi anjing',
+        watch: 'https://youtu.be/tFCX8yutoZo',
+        body:
+          '<h4>Tentang video ini</h4>' +
+          '<p>Video ini membahas <b>Dog Island</b>, julukan pemain untuk pantai tersembunyi di GTA 6 yang isinya anjing semua dan tidak berlabel di peta. Kamu tidak bisa ke sana sendiri naik kapal begitu saja. Satu satunya cara yang dilaporkan pemain adalah terdampar di tengah laut, lalu diselamatkan <b>Cool Dog</b>, anjing berompi pelampung dan berkacamata hitam yang mengendarai jet ski sendiri.</p>' +
+          '<h4>Cara lengkapnya</h4>' +
+          '<ol>' +
+          '<li><b>Terdamparlah dengan sengaja.</b> Naik kapal ke air terbuka, lokasi yang paling sering dilaporkan adalah Gambit Bay dekat Key Lento.</li>' +
+          '<li><b>Lompat ke air dan berenang menjauh</b> dari kapalmu, dari pantai, dan dari kapal lain. Kamu harus benar benar sendirian di air terbuka.</li>' +
+          '<li><b>Tunggu sampai terdengar gonggongan.</b> Waktu tunggunya berbeda beda menurut panduan, jadi patokannya suara gonggongan, bukan angka pasti.</li>' +
+          '<li><b>Saat Cool Dog datang, puji dia</b> dengan pilihan Praise, lalu naik ke belakang jet ski-nya.</li>' +
+          '<li><b>Jangan turun di pantai pertama.</b> Dia memang pertama mengarah ke pantai terdekat, tapi kalau kamu turun di situ kamu cuma pulang biasa dan melewatkan rahasianya. Tetap duduk, dia akan lanjut ke markasnya.</li>' +
+          '<li><b>Sampailah di Dog Island.</b> Di sana sekelompok anjing berompi pelampung santai di sekitar perahu terbalik, lengkap dengan mainan frisbee dan bola.</li>' +
+          '</ol>' +
+          '<h4>Hadiahnya</h4>' +
+          '<ul>' +
+          '<li>Main lempar frisbee atau bola dengan anjing anjingnya, nanti Cool Dog menggali dan membawa <b>dompet berisi sekitar $1.200</b>.</li>' +
+          '<li>Ada <b>kacamata hitam gratis</b> tersembunyi dekat perahu terbaliknya.</li>' +
+          '</ul>' +
+          '<h4>Yang perlu diperhatikan</h4>' +
+          '<p>Lokasi persis Dog Island masih diperdebatkan antar panduan dan tidak ada koordinat tetap yang disepakati, jadi video ini menyebutnya pantai tersembunyi yang tidak ada di peta tanpa mengklaim titik pasti. Intinya bukan koordinatnya, tapi caranya: terdampar, diselamatkan Cool Dog, dan jangan turun di pantai pertama.</p>' +
+          '<h4>Kesimpulannya</h4>' +
+          '<p>Ini salah satu rahasia paling lucu di GTA 6: penyelamat di tengah laut bukan kapal, tapi anjing naik jet ski, dan kesabaranmu untuk tidak turun di pantai pertama dibayar dengan pulau rahasia, dompet sekitar $1.200, dan kacamata hitam gratis.</p>'
+      },
+      ff: {
+        kicker: 'Mobil langka',
+        title: 'Di GTA 6 ada mobil Fast &amp; Furious, dan ada mobil Skyline Brian',
+        watch: 'https://youtu.be/VNF2Ek5yZVE',
+        body:
+          '<h4>Tentang video ini</h4>' +
+          '<p>Video ini membahas empat mobil di GTA 6 yang dikenal pemain sebagai mobil mobil dari film Fast &amp; Furious, lengkap dengan lokasi dan cara mengambilnya. Semuanya bisa diambil gratis, yang kamu bayar hanya <b>biaya registrasi</b> supaya mobilnya resmi jadi milikmu. Rockstar sendiri tidak pernah mengonfirmasi mobil ini sebagai referensi filmnya, jadi video ini menyebutnya mobil yang dikenal sebagai atau mirip mobil tokohnya.</p>' +
+          '<h4>Empat mobilnya, lengkap dengan caranya</h4>' +
+          '<ol>' +
+          '<li><b>Eclipse hijau Brian, Maibatsu 97 Penumbra FF.</b> Lokasinya di garasi vila Neptune Circle, Pulau Vespucci. Bobol pintu garasinya, matikan alarm di panel dinding, lalu bawa kabur, tidak ada pelacak. Registrasinya $6.750 ke Moses. Hati hati, mengecat ulang mobil ini di Moses bisa menghapus cat hijau dan grafis khasnya, jadi jaga tampilannya kalau mau tetap mirip mobil Brian.</li>' +
+          '<li><b>Charger Dom, Bravado DriveShaft Gauntlet.</b> Lokasinya di belakang rumah kayu Sid Thompson di Grayson, Lummox County, dekat stasiun kereta. Mobilnya karatan dan biru pudar dengan supercharger menonjol dari kap mesin. Tinggal masuk dan bawa pergi, tidak ada alarm dan tidak ada pelacak. Perbaiki dan cat hitam di Pay n Spray, langsung jadi Charger-nya Dom.</li>' +
+          '<li><b>Chevelle merah Dom, Declasse 74 Vamos.</b> Lokasinya di garasi rumah mewah krem dua lantai di Capri barat, Mariana County. Pilih Break In di pintu garasi, lalu buka pintu pengemudi memakai Slim Jim. Mobilnya merah dengan dua garis hitam dan supercharger di kap. Registrasinya $6.000 ke Moses. Jangan tertukar dengan Vamos lain di balik garasi berkode dekat Grayson, itu bukan mobilnya Dom.</li>' +
+          '<li><b>Skyline Brian, Annis Elegy 90.</b> Lokasinya di halaman rumah mewah ujung barat Pulau Starfish. Lewati penjaga bersenjatanya, lompat pagar, lalu bawa kabur. Menurut mayoritas panduan tidak ada pelacak dan tidak ada alarm, tapi tetap periksa dulu supaya aman. Registrasinya $14.250, paling mahal dari keempatnya. Mobil ini Skyline era R32, generasi sebelum R34 perak biru yang dipakai Brian di film kedua, dan video ini menyebutnya apa adanya.</li>' +
+          '</ol>' +
+          '<h4>Yang perlu diperhatikan</h4>' +
+          '<ul>' +
+          '<li>Supra oranye Brian <b>tidak ada</b> di GTA 6. Video viral soal Supra oranye ternyata Penumbra FF yang dicat ulang, jadi tidak dimasukkan ke video ini.</li>' +
+          '<li>Skyline R34 juga <b>tidak terbukti ada</b>, klaim garasi Gellhorn ternyata mobil lain saat dipindai aplikasi WAiNK.</li>' +
+          '<li>Registrasi pertama di Moses bisa gratis, jadi urutan mengambil mobil bisa menghemat uangmu.</li>' +
+          '</ul>' +
+          '<h4>Kesimpulannya</h4>' +
+          '<p>Empat mobil ikonik ini tersebar di garasi dan halaman rumah di Leonida, semuanya gratis diambil dan hanya registrasinya yang dibayar. Pertanyaannya tinggal satu: mana duluan mobil yang ingin kamu dapatkan?</p>'
+      }
+    };
+
+    var modalBackdrop = document.getElementById('videoModal');
+    function openVideoModal(key) {
+      var detail = videoDetails[key];
+      if (!detail) return;
+      document.getElementById('modalKicker').textContent = detail.kicker;
+      document.getElementById('modalTitle').innerHTML = detail.title;
+      document.getElementById('modalBody').innerHTML = detail.body;
+      document.getElementById('modalWatch').href = detail.watch;
+      modalBackdrop.classList.add('open');
+      modalBackdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      modalBackdrop.querySelector('.modal').scrollTop = 0;
+    }
+    function closeVideoModal() {
+      modalBackdrop.classList.remove('open');
+      modalBackdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('[data-video-detail]').forEach(function (btn) {
+      btn.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        openVideoModal(btn.getAttribute('data-video-detail'));
+      });
+      btn.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openVideoModal(btn.getAttribute('data-video-detail'));
+        }
+      });
+    });
+    document.getElementById('modalClose').addEventListener('click', closeVideoModal);
+    document.getElementById('modalClose2').addEventListener('click', closeVideoModal);
+    modalBackdrop.addEventListener('click', function (event) {
+      if (event.target === modalBackdrop) closeVideoModal();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeVideoModal();
     });
 
     if ('IntersectionObserver' in window) {
