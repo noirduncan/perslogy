@@ -879,14 +879,14 @@
         <div class="section-head">
           <div>
             <h2 id="judul-video">Video pilihan</h2>
-            <p>Video YouTube pilihan untuk mulai mengenal gaya Perslogy. Topiknya mengikuti game yang sedang ramai, geser untuk melihat semuanya dan cari kata yang kamu mau.</p>
+            <p>Video YouTube pilihan untuk mulai mengenal gaya Perslogy. Topiknya mengikuti game dan teknologi yang sedang ramai, geser untuk melihat semuanya dan cari kata yang kamu mau.</p>
           </div>
         </div>
         <div class="carousel-nav">
           <span class="carousel-hint">Geser untuk melihat video lainnya</span>
           <label class="video-search">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-            <input id="videoSearch" type="search" placeholder="Cari video, contoh misi rahasia, anjing, meteorit" aria-label="Cari video pilihan">
+            <input id="videoSearch" type="search" placeholder="Cari video, contoh singapura, misi rahasia, anjing" aria-label="Cari video pilihan">
           </label>
           <span class="carousel-btns">
             <button class="carousel-btn" type="button" id="carouselPrev" aria-label="Video sebelumnya">‹</button>
@@ -895,6 +895,18 @@
         </div>
         <div class="carousel-wrap">
         <div class="videos" id="videoCarousel">
+          <a class="video" href="https://www.youtube.com/shorts/tJC-QUvyOuA" rel="noopener noreferrer" target="_blank">
+            <span class="thumb">
+              <img src="https://i.ytimg.com/vi/tJC-QUvyOuA/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="Thumbnail video Singapura dibangun dua kali, salinan digital Virtual Singapore" loading="lazy">
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="5.2" width="19.6" height="13.6" rx="4" fill="currentColor"/><path d="M10.2 9.3v5.4l4.9-2.7z" fill="#191a1f"/></svg></span>
+            </span>
+            <span class="video-body">
+              <span class="kicker">Kota Masa Depan</span>
+              <h3>Singapura punya salinan digital negaranya sendiri</h3>
+              <p>Singapura dibangun dua kali, satu di dunia nyata dan satu lagi di dalam komputer. Di model digitalnya, rencana kota bisa dicoba dulu sebelum dibangun beneran.</p>
+              <span class="read-more" role="button" tabindex="0" data-video-detail="singapura">Baca selengkapnya ›</span>
+            </span>
+          </a>
           <a class="video" href="https://youtu.be/U6U4p7qjR40" rel="noopener noreferrer" target="_blank">
             <span class="thumb">
               <img src="https://i.ytimg.com/vi/U6U4p7qjR40/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="Thumbnail video 61 cheat GTA 6" loading="lazy">
@@ -992,7 +1004,7 @@
             </span>
           </a>
         </div>
-        <div class="search-empty" id="searchEmpty">Tidak ada video yang cocok dengan kata itu. Coba kata lain, misalnya cheat, misi rahasia, anjing, pesawat, mobil, meteorit, atau Windah.</div>
+        <div class="search-empty" id="searchEmpty">Tidak ada video yang cocok dengan kata itu. Coba kata lain, misalnya singapura, cheat, misi rahasia, anjing, pesawat, mobil, meteorit, atau Windah.</div>
         <div class="carousel-dots" id="carouselDots"></div>
         </div>
       </section>
@@ -1452,7 +1464,33 @@
 
 
 
-videoDetails.cheat = {
+videoDetails.singapura = {
+      kicker: 'Kota Masa Depan',
+      title: 'Singapura punya salinan digital negaranya sendiri',
+      watch: 'https://www.youtube.com/shorts/tJC-QUvyOuA',
+      body:
+        '<h4>Tentang video ini</h4>' +
+        '<p>Video ini membahas <b>Virtual Singapore</b>, salinan digital Singapura di dalam komputer. Jadi Singapura seperti dibangun dua kali, satu di dunia nyata dan satu lagi sebagai model kota tiga dimensi. Maksudnya sederhana, rencana kota bisa dicoba dulu di model digitalnya sebelum dibangun beneran, jadi masalahnya ketahuan lebih awal dan tidak perlu menunggu warga merasakannya setiap hari.</p>' +
+        '<h4>Isi lengkapnya</h4>' +
+        '<ol>' +
+        '<li><b>Modelnya menyatukan banyak data kota.</b> Virtual Singapore adalah model kota tiga dimensi terpadu yang dipakai untuk simulasi pengelolaan sumber daya, bencana, penyakit, polusi, layanan publik, dan perencanaan kota.</li>' +
+        '<li><b>Datanya berlapis lapis.</b> Data bangunan, lalu lintas, cuaca, dan penduduk digabung dalam satu model, jadi perencana bisa melihat kota sebagai satu kesatuan, bukan potongan potongan terpisah.</li>' +
+        '<li><b>Rencana baru dicoba dulu di komputer.</b> Gedung atau perubahan kawasan bisa disimulasikan di modelnya sebelum dibangun, termasuk melihat dampaknya ke sekitarnya.</li>' +
+        '<li><b>Contoh yang paling gampang diingat adalah rute kursi roda.</b> Tujuan yang terlihat cuma 270 meter bisa membuat pengguna kursi roda harus memutar sampai 1 kilometer kalau rutenya tidak ramah. Model digital membantu perencana memetakan rute bebas hambatan, termasuk untuk warga lanjut usia, sebelum masalah seperti itu jadi kenyataan di jalan.</li>' +
+        '<li><b>Pertanyaan penutupnya untuk Indonesia.</b> Kalau Indonesia membuat sistem seperti ini, kota mana yang paling siap, Jakarta, Surabaya, Bandung, atau IKN?</li>' +
+        '</ol>' +
+        '<h4>Yang perlu diperhatikan</h4>' +
+        '<ul>' +
+        '<li>Contoh jarak 270 meter melawan 1 kilometer berasal dari riset dokumenter yang jadi sumber inspirasi video ini, disampaikan sebagai contoh, bukan data rute terkini. Peta di video adalah ilustrasi buatan Perslogy, bukan rekaman layar asli Virtual Singapore.</li>' +
+        '<li>Visual video ini dibuat ulang dengan stok berlisensi dan grafik Perslogy, tanpa memakai footage FD Finance. Data pendukungnya dari GovTech Singapura dan World Cities Summit, sumber inspirasinya dokumenter FD Finance tentang kota pintar Singapura.</li>' +
+        '</ul>' +
+        '<h4>Versi vertikalnya</h4>' +
+        '<p>Video ini tayang versi vertikal di <a href="https://www.tiktok.com/@perslogy/video/7722085608910425362" rel="noopener noreferrer" target="_blank">TikTok</a>, <a href="https://www.instagram.com/reel/DhP7uY_hGhS/" rel="noopener noreferrer" target="_blank">Instagram</a>, <a href="https://www.threads.com/@perslogy/post/DhP7-_OEipi" rel="noopener noreferrer" target="_blank">Threads</a>, <a href="https://facebook.com/reel/1043797641427498/" rel="noopener noreferrer" target="_blank">Facebook</a>, dan sebagai <a href="https://www.youtube.com/shorts/tJC-QUvyOuA" rel="noopener noreferrer" target="_blank">YouTube Shorts</a>.</p>' +
+        '<h4>Kesimpulannya</h4>' +
+        '<p>Kota masa depan bukan cuma soal gedung tinggi, tapi soal berani mencoba rencananya di salinan digital dulu sebelum dibangun beneran. Menurut kamu, Jakarta, Surabaya, Bandung, atau IKN yang paling siap menyusul?</p>'
+    };
+
+    videoDetails.cheat = {
       kicker: 'Cheat GTA 6',
       title: 'Hati hati, cheat GTA 6 bisa matikan save kamu',
       watch: 'https://youtu.be/U6U4p7qjR40',
