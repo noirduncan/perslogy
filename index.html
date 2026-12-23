@@ -886,7 +886,7 @@
           <span class="carousel-hint">Geser untuk melihat video lainnya</span>
           <label class="video-search">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-            <input id="videoSearch" type="search" placeholder="Cari video, contoh singapura, misi rahasia, anjing" aria-label="Cari video pilihan">
+            <input id="videoSearch" type="search" placeholder="Cari video, contoh zuckerberg, singapura, misi rahasia, anjing" aria-label="Cari video pilihan">
           </label>
           <span class="carousel-btns">
             <button class="carousel-btn" type="button" id="carouselPrev" aria-label="Video sebelumnya">‹</button>
@@ -895,6 +895,18 @@
         </div>
         <div class="carousel-wrap">
         <div class="videos" id="videoCarousel">
+          <a class="video" href="https://www.youtube.com/shorts/a8piPkvqK6U" rel="noopener noreferrer" target="_blank">
+            <span class="thumb">
+              <img src="https://i.ytimg.com/vi/a8piPkvqK6U/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="Thumbnail video pelatih MMA Zuckerberg ternyata AI" loading="lazy">
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="5.2" width="19.6" height="13.6" rx="4" fill="currentColor"/><path d="M10.2 9.3v5.4l4.9-2.7z" fill="#191a1f"/></svg></span>
+            </span>
+            <span class="video-body">
+              <span class="kicker">AI dan Teknologi</span>
+              <h3>Pelatih MMA Zuckerberg ternyata AI</h3>
+              <p>Kamera di gymnya ditonton Muse, lalu masukan diberikan di antara ronde. Masalahnya, jedanya cuma 1 menit, jadi videonya harus diproses sangat cepat.</p>
+              <span class="read-more" role="button" tabindex="0" data-video-detail="zuckerberg">Baca selengkapnya ›</span>
+            </span>
+          </a>
           <a class="video" href="https://www.youtube.com/shorts/tJC-QUvyOuA" rel="noopener noreferrer" target="_blank">
             <span class="thumb">
               <img src="https://i.ytimg.com/vi/tJC-QUvyOuA/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="Thumbnail video Singapura dibangun dua kali, salinan digital Virtual Singapore" loading="lazy">
@@ -1004,7 +1016,7 @@
             </span>
           </a>
         </div>
-        <div class="search-empty" id="searchEmpty">Tidak ada video yang cocok dengan kata itu. Coba kata lain, misalnya singapura, cheat, misi rahasia, anjing, pesawat, mobil, meteorit, atau Windah.</div>
+        <div class="search-empty" id="searchEmpty">Tidak ada video yang cocok dengan kata itu. Coba kata lain, misalnya zuckerberg, singapura, cheat, misi rahasia, anjing, pesawat, mobil, meteorit, atau Windah.</div>
         <div class="carousel-dots" id="carouselDots"></div>
         </div>
       </section>
@@ -1463,6 +1475,31 @@
     });
 
 
+
+videoDetails.zuckerberg = {
+      kicker: 'AI dan Teknologi',
+      title: 'Pelatih MMA Zuckerberg ternyata AI',
+      watch: 'https://www.youtube.com/shorts/a8piPkvqK6U',
+      body:
+        '<h4>Tentang video ini</h4>' +
+        '<p>Mark Zuckerberg bercerita bahwa kegunaan favoritnya untuk Muse, sekaligus ujian yang paling ia sukai untuk produk itu, adalah menjadikannya pelatih MMA. Jadi pelatihnya bukan orang yang berdiri di pinggir arena, melainkan AI yang menonton latihan lewat kamera di gymnya.</p>' +
+        '<h4>Cara kerjanya</h4>' +
+        '<ol>' +
+        '<li><b>Kamera dipasang di gym.</b> Zuckerberg memasang kamera di gym tempat ia berlatih MMA.</li>' +
+        '<li><b>Muse menonton saat ia berlatih.</b> Selama ronde berjalan, Muse menonton rekaman kameranya.</li>' +
+        '<li><b>Masukan diberikan di antara ronde.</b> Begitu ronde selesai, Muse memberi masukan untuk ronde berikutnya.</li>' +
+        '<li><b>Batas waktunya yang membuat ini sulit.</b> Jeda antar ronde cuma 1 menit, jadi semua video ronde sebelumnya harus diproses cukup cepat supaya masukannya sampai sebelum ronde berikut dimulai. Sebagai gambaran, ronde MMA berjalan 5 menit dengan istirahat 1 menit antar ronde.</li>' +
+        '</ol>' +
+        '<h4>Yang perlu diperhatikan</h4>' +
+        '<ul>' +
+        '<li>Ini cerita Zuckerberg sendiri dalam percakapan Cheeky Pint, disampaikan sebagai kegunaan favorit dan ujian untuk produknya, bukan pengumuman fitur resmi untuk semua orang.</li>' +
+        '<li>Yang diuji di sini bukan cuma kemampuan memahami video, tapi juga kecepatannya. Masukan yang benar tapi datang setelah ronde berikutnya mulai sudah tidak berguna.</li>' +
+        '</ul>' +
+        '<h4>Versi vertikalnya</h4>' +
+        '<p>Video ini tayang versi vertikal di <a href="https://www.tiktok.com/@perslogy/video/7722356453008215316" rel="noopener noreferrer" target="_blank">TikTok</a>, <a href="https://www.instagram.com/reel/DhRzV2KzyrV/" rel="noopener noreferrer" target="_blank">Instagram</a>, <a href="https://www.threads.com/@perslogy/post/DhRzW5qzsJo" rel="noopener noreferrer" target="_blank">Threads</a>, <a href="https://facebook.com/reel/1897561494716138/" rel="noopener noreferrer" target="_blank">Facebook</a>, dan sebagai <a href="https://www.youtube.com/shorts/a8piPkvqK6U" rel="noopener noreferrer" target="_blank">YouTube Shorts</a>. Sumber percakapannya Cheeky Pint di YouTube.</p>' +
+        '<h4>Kesimpulannya</h4>' +
+        '<p>AI yang berguna di dunia nyata harus paham sekaligus cepat. Di gym Zuckerberg, batasnya jelas, masukan harus masuk dalam jeda 1 menit. Menurut kamu, pekerjaan apa lagi yang cocok diuji dengan batas waktu seketat itu?</p>'
+    };
 
 videoDetails.singapura = {
       kicker: 'Kota Masa Depan',
