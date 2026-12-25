@@ -886,7 +886,7 @@
           <span class="carousel-hint">Geser untuk melihat video lainnya</span>
           <label class="video-search">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-            <input id="videoSearch" type="search" placeholder="Cari video, contoh zuckerberg, singapura, misi rahasia, anjing" aria-label="Cari video pilihan">
+            <input id="videoSearch" type="search" placeholder="Cari video, contoh easter egg, zuckerberg, singapura, misi rahasia, anjing" aria-label="Cari video pilihan">
           </label>
           <span class="carousel-btns">
             <button class="carousel-btn" type="button" id="carouselPrev" aria-label="Video sebelumnya">‹</button>
@@ -895,6 +895,18 @@
         </div>
         <div class="carousel-wrap">
         <div class="videos" id="videoCarousel">
+          <a class="video" href="https://youtu.be/iFDpQtFmFik" rel="noopener noreferrer" target="_blank">
+            <span class="thumb">
+              <img src="https://i.ytimg.com/vi/iFDpQtFmFik/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="Thumbnail video 5 easter egg film dan series di GTA 6" loading="lazy">
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="5.2" width="19.6" height="13.6" rx="4" fill="currentColor"/><path d="M10.2 9.3v5.4l4.9-2.7z" fill="#191a1f"/></svg></span>
+            </span>
+            <span class="video-body">
+              <span class="kicker">Easter egg GTA 6</span>
+              <h3>GTA 6 diam diam menyembunyikan 5 film dan series terkenal di jalanan Leonida</h3>
+              <p>Balon merah mirip IT, mobil Ghostbusters yang tidak terkunci, mobil Jurassic Park plat RAWWRR, pizza Breaking Bad di atap rumah, sampai kura kura Ninja Turtles.</p>
+              <span class="read-more" role="button" tabindex="0" data-video-detail="easteregg">Baca selengkapnya ›</span>
+            </span>
+          </a>
           <a class="video" href="https://www.youtube.com/shorts/a8piPkvqK6U" rel="noopener noreferrer" target="_blank">
             <span class="thumb">
               <img src="https://i.ytimg.com/vi/a8piPkvqK6U/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="Thumbnail video pelatih MMA Zuckerberg ternyata AI" loading="lazy">
@@ -1016,7 +1028,7 @@
             </span>
           </a>
         </div>
-        <div class="search-empty" id="searchEmpty">Tidak ada video yang cocok dengan kata itu. Coba kata lain, misalnya zuckerberg, singapura, cheat, misi rahasia, anjing, pesawat, mobil, meteorit, atau Windah.</div>
+        <div class="search-empty" id="searchEmpty">Tidak ada video yang cocok dengan kata itu. Coba kata lain, misalnya easter egg, film, zuckerberg, singapura, cheat, misi rahasia, anjing, pesawat, mobil, meteorit, atau Windah.</div>
         <div class="carousel-dots" id="carouselDots"></div>
         </div>
       </section>
@@ -1505,6 +1517,34 @@ videoDetails.zuckerberg = {
         '<p>Video ini tayang versi vertikal di <a href="https://www.tiktok.com/@perslogy/video/7722356453008215316" rel="noopener noreferrer" target="_blank">TikTok</a>, <a href="https://www.instagram.com/reel/DhRzV2KzyrV/" rel="noopener noreferrer" target="_blank">Instagram</a>, <a href="https://www.threads.com/@perslogy/post/DhRzW5qzsJo" rel="noopener noreferrer" target="_blank">Threads</a>, <a href="https://facebook.com/reel/1897561494716138/" rel="noopener noreferrer" target="_blank">Facebook</a>, dan sebagai <a href="https://www.youtube.com/shorts/a8piPkvqK6U" rel="noopener noreferrer" target="_blank">YouTube Shorts</a>. Sumber percakapannya Cheeky Pint di YouTube.</p>' +
         '<h4>Kesimpulannya</h4>' +
         '<p>AI yang berguna di dunia nyata harus paham sekaligus cepat. Di gym Zuckerberg, batasnya jelas, masukan harus masuk dalam jeda 1 menit. Menurut kamu, pekerjaan apa lagi yang cocok diuji dengan batas waktu seketat itu?</p>'
+    };
+
+
+videoDetails.easteregg = {
+      kicker: 'Easter egg GTA 6',
+      title: 'GTA 6 diam diam menyembunyikan 5 film dan series terkenal di jalanan Leonida',
+      watch: 'https://youtu.be/iFDpQtFmFik',
+      body:
+        '<h4>Tentang video ini</h4>' +
+        '<p>Video ini membahas lima potongan film dan series terkenal yang diduga disembunyikan di jalanan Leonida, dan semuanya bisa kamu temukan sendiri tanpa misi khusus. Isinya bukan sekadar mirip sekilas, tiap temuan punya lokasi, waktu, dan detail kecil yang membuat pemain langsung teringat filmnya.</p>' +
+        '<h4>Lima temuannya, lengkap dengan caranya</h4>' +
+        '<ol>' +
+        '<li><b>Balon merah mirip film IT.</b> Datang ke Hotel Haymarket di Ocean Beach setelah tengah malam. Lift yang rusak ada balon merahnya, lalu naik lift sebelahnya yang penuh balon. Lampunya mati dan badut menyeramkan muncul di gelap.</li>' +
+        '<li><b>Mobil mirip Ghostbusters.</b> Di Jalan Fortuna, Capri, cari rumah Halloween dengan kerangka raksasa di atap. Di halamannya parkir wagon Ghosts Exposed, pintunya tidak terkunci, jadi kamu bisa langsung membawanya pergi.</li>' +
+        '<li><b>Mobil mirip Jurassic Park.</b> Di halaman rumah di Millport ada Vapid Montagne XL kuning hijau dengan atap merah, lampu sorot di atas, dan plat RAWWRR. Pintunya terkunci, jadi siapkan alat pembuka kunci sebelum ke sana.</li>' +
+        '<li><b>Pizza mirip Breaking Bad.</b> Di atap rumah hijau di Ambrosia ada satu pizza utuh, persis lemparan Walter White. Di jalanan juga lewat truk semen Grey Matter, nama perusahaan lamanya.</li>' +
+        '<li><b>Kura kura mirip Ninja Turtles.</b> Malam hari turun ke saluran air di selatan Danau Tallaloko. Empat bayi kura kura duduk di lendir hijau di samping dua kotak pizza, dan seekor tikus kabur dari sana.</li>' +
+        '</ol>' +
+        '<h4>Yang perlu diperhatikan</h4>' +
+        '<ul>' +
+        '<li>Rockstar belum mengonfirmasi satu pun temuan ini, jadi video ini menyebutnya mirip dan diduga terinspirasi, bukan easter egg resmi yang sudah diakui pembuat gamenya.</li>' +
+        '<li>Waktunya penting untuk dua temuan. Balon merah di Hotel Haymarket dicari setelah tengah malam, sedangkan kura kura di saluran air Danau Tallaloko dicari malam hari.</li>' +
+        '<li>Mobil Ghostbusters bisa langsung dibawa karena tidak terkunci, sedangkan mobil Jurassic Park terkunci dan butuh alat pembuka kunci.</li>' +
+        '</ul>' +
+        '<h4>Versi vertikalnya</h4>' +
+        '<p>Video ini juga tayang versi vertikal di <a href="https://www.tiktok.com/@perslogy/video/7722883021069634834" rel="noopener noreferrer" target="_blank">TikTok</a>, <a href="https://www.instagram.com/reel/DhVdmNniGct/" rel="noopener noreferrer" target="_blank">Instagram</a>, <a href="https://www.threads.com/@perslogy/post/DhVeknLEgKH" rel="noopener noreferrer" target="_blank">Threads</a>, <a href="https://facebook.com/reel/2634129090414857/" rel="noopener noreferrer" target="_blank">Facebook</a>, dan sebagai <a href="https://www.youtube.com/shorts/MRbxFzq3r4Q" rel="noopener noreferrer" target="_blank">YouTube Shorts</a>.</p>' +
+        '<h4>Kesimpulannya</h4>' +
+        '<p>Lima temuan ini tersebar dari hotel, halaman rumah, atap rumah, sampai saluran air, jadi Leonida terasa penuh referensi budaya pop yang menunggu ditemukan. Mana yang menurut kamu paling disengaja?</p>'
     };
 
 videoDetails.singapura = {
